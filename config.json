@@ -1,0 +1,149 @@
+{
+  "mod_name": "English",
+  "source_dir": "source/Data",
+  "scenario_file": "resources.assets",
+  "workbook": "Translation_EN.xlsx",
+  "out_dir": "dist/romfs/Data",
+  "strip_ruby": true,
+  "merge_dialogue_lines": true,
+  "slots": [
+    {
+      "engine": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "interval": 2.5,
+      "batch": 12
+    },
+    {
+      "engine": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "interval": 3,
+      "batch": 30
+    },
+    {
+      "engine": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "interval": 4,
+      "batch": 30
+    },
+    {
+      "engine": "groq",
+      "model": "openai/gpt-oss-20b",
+      "interval": 2.5,
+      "batch": 12
+    }
+  ],
+  "honorific_rule": true,
+  "shrink_dialogue": {
+    "enabled": true,
+    "mode": "layout",
+    "layout_width": 52,
+    "max_lines": 3,
+    "steps_pct": [
+      97,
+      94,
+      91,
+      88,
+      85,
+      82,
+      79,
+      76,
+      73,
+      70
+    ],
+    "min_pct": 70
+  },
+  "shrink_name": {
+    "enabled": true,
+    "unit": "percent",
+    "capacity_chars": 20,
+    "max_lines": 1,
+    "min_scale": 0.7,
+    "step": 0.02,
+    "margin_pct": 4,
+    "near_chars": 18
+  },
+  "translate_names": true,
+  "pronoun_mode": "broad",
+  "google_ref": {
+    "column": "G",
+    "batch_chars": 1500,
+    "sleep": 0.5
+  },
+  "keep_table_name_jp": true,
+  "scenario_variant": "plain",
+  "reuse_identical_translation": false,
+  "level0_file": "level0",
+  "honorific_table": "kami_xưng_hô.csv",
+  "merge_identical_lines": false,
+  "skip_scripts": [
+    "LTStart"
+  ],
+  "dialogue_box": {
+    "chars_per_line": 52,
+    "max_lines": 3,
+    "note": "thoai: 52 ky tu/dong, 3 dong/trang"
+  },
+  "name_max_chars": 16,
+  "save_every_batches": 5,
+  "mc_name": {
+    "enabled": true,
+    "from": "ハルカ",
+    "to": "Haruka",
+    "family_from": "来実",
+    "family_to": "Kurumi",
+    "note": "enabled=false: giu %name%/%family% (ten doi theo nguoi choi, hien kana). enabled=true: co dinh Latin; giong noi JP khong doi"
+  },
+  "checks": {
+    "name_check": true,
+    "xungho_check": true,
+    "fit_check": true,
+    "key_check": true,
+    "layout_dialogue": true,
+    "color_marks": true,
+    "note_layout": "false: không ngắt dòng/ tách trang khi build. true: bật.",
+    "layout_narration": true
+  },
+  "key_check": {
+    "on_mismatch": "mark",
+    "auto_repair": true,
+    "note": "auto_repair: tu xoa khoa thua (vd %name% hoac tag bi viet trung); khoa thieu van bao loi"
+  },
+  "narration_max_lines": 5,
+  "layout": {
+    "mode": "em",
+    "note": "mode em: ngắt dòng theo CHIỀU RỘNG CHỮ THẬT (đơn vị em = chiều rộng 1 chữ Nhật) bằng bảng độ rộng của font trong resources.assets. mode chars: quay về cách đếm ký tự (dialogue_box, narration_max_lines). Số đo lấy từ kịch bản tiếng Nhật: thoại tối đa 22 em x 3 dòng, độc thoại tối đa 26 em x 19 dòng (kể cả dòng trống giữa các đoạn).",
+    "speech": {
+      "em": 22.0,
+      "max_lines": 3
+    },
+    "blank": {
+      "em": 22.0,
+      "max_lines": 3
+    },
+    "narration": {
+      "em": 26.0,
+      "max_lines": 19
+    }
+  },
+  "max_run_minutes": 30,
+  "translate_note": "max_run_minutes: sau số phút này tool dừng chờ, lưu những gì đã dịch rồi thoát. 0 = không giới hạn.",
+  "translate_skip_metadata_jp": false,
+  "translate_skip_metadata_note": "true: TRANSLATE bỏ qua sheet Metadata_JP (build vẫn chạy, các dòng đó giữ tiếng Nhật). false: dịch cả Metadata_JP.",
+  "metadata_ui": true,
+  "metadata_ui_extra": ["(エース|ネジ|キョウ|シュリ|マサト)(帰還|混沌|真相)ＥＤを(見る|みる)", "何れかのキャラクターＥＤを見る"],
+  "metadata_relocate": "dict",
+  "metadata_note": "global-metadata.dat. metadata_ui: true = ghi thêm các câu giao diện/mô tả thật trong Metadata_JP (danh sách trắng, bỏ tên định danh trong script); false = chỉ ghi Omikuji + từ điển. metadata_relocate: dict (mặc định) = bản dịch từ điển dài hơn chỗ gốc được đẩy ra CUỐI file rồi trỏ bảng literal tới đó (IL2CPP đọc chuỗi bằng con trỏ nên chạy được, nhưng CHƯA thử trong game); all = đẩy mọi loại; off = chỉ ghi tại chỗ, chuỗi dài hơn bị bỏ qua (logs/metadata_skipped_long.txt). Nếu game không vào được: đặt metadata_relocate=off; vẫn lỗi thì đặt metadata_ui=false để tìm nguyên nhân.",
+  "max_batch_chars": 15000,
+  "max_batch_chars_note": "Tổng ký tự tối đa mỗi lô (mặc định 12000). Tăng nếu muốn lô đủ số dòng; nếu API báo payload quá lớn tool tự tách lô.",
+  "error_policy": {
+    "wait_on_error": false
+  },
+  "ui_images": {
+    "xci": "D:/Downloads/Moshi, Kono Sekai ni Kami-sama ga Iru to Suru Naraba.xci",
+    "keys": "",
+    "dump_dir": "source/xci_dump",
+    "sheet": "ui_images.json",
+    "categories": ["ui"],
+    "note": "OPTIONAL step used only by uitex.py / UI_IMAGES.bat (README BẢN 59): text painted INSIDE the UI textures. xci = full game image (needed once, for 'extract'); keys = '' means %APPDATA%\\Ryujinx\\system\\prod.keys; the patched bundles go to out_dir\\StreamingAssets\\TexAB\\texture\\ui. Delete this block and nothing else changes."
+  }
+}

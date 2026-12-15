@@ -1,0 +1,311 @@
+{
+ "_help": "English for text that is painted into the UI pictures. Boxes are [x, y, w, h] in the PNG pixels (python -I uitex.py export), top-left origin: the box is the area the OLD Japanese occupies; the English is fitted inside it. Items with an empty \"en\" are skipped. \"also\" lists more boxes that get the same text (other states of the same button). Per-item options: font, size, max_size, align (left|center|right), color, outline ([px, color] | null), bg (auto|box|keep|fill:#rrggbb), dx, dy... see README entry BẢN 59.",
+ "defaults": {"font": "gothic_bold", "align": "left", "bg": "auto"},
+ "fonts": {},
+ "textures": {
+  "title_03": [
+   {"id": "title.start", "box": [307, 38, 307, 28], "also": [[228, 142, 306, 28]], "jp": "ゲームを最初から始めます", "en": "Start a new game", "max_size": 22},
+   {"id": "title.load", "box": [308, 246, 283, 28], "also": [[228, 350, 283, 28]], "jp": "前回の続きから始めます", "en": "Continue your last game", "max_size": 22},
+   {"id": "title.option", "box": [307, 454, 265, 28], "also": [[227, 558, 265, 28]], "jp": "環境設定を変更します", "en": "Change the game settings", "max_size": 22},
+   {"id": "title.special", "box": [309, 662, 374, 28], "also": [[228, 766, 375, 28]], "jp": "スペシャルコンテンツに移行します", "en": "Go to the special contents", "max_size": 22}
+  ],
+  "adv_menu00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [222, 1046, 92, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [374, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3}
+  ],
+  "sharedassets0/tip": [
+   {"id": "footer.1", "box": [70, 14, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3, "note": "Load/Save screen footer. This texture is NOT in a TexAB bundle: it is inside sharedassets0.assets (pixels in sharedassets0.assets.resS, DXT5, Switch-swizzled); see scenetex.py."},
+   {"id": "footer.2", "box": [222, 14, 98, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [374, 14, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3}
+  ],
+  "adv_menu02": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [223, 1046, 91, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [374, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3}
+  ],
+  "backlog_00": [
+   {"id": "footer.1", "box": [70, 1046, 93, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [279, 1046, 185, 34], "jp": "ページ送り", "en": "Turn Page", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [524, 1046, 442, 34], "jp": "音声再生／モノローグを表示", "en": "Play Voice / Show Monologue", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [1028, 1046, 195, 34], "jp": "シーンバック", "en": "Scene Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.5", "box": [1282, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1496, 40, 245, 29], "jp": "履歴を確認します。", "en": "View the history.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "nameentry_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [223, 1046, 91, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [376, 1046, 86, 34], "jp": "削除", "en": "Delete", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [522, 1046, 130, 34], "jp": "初期化", "en": "Reset", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.5", "box": [767, 1046, 287, 34], "jp": "姓名切替", "en": "Switch Name", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.6", "box": [1108, 1046, 262, 34], "jp": "設定完了", "en": "Done", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.7", "box": [1426, 1046, 413, 34], "jp": "タイトルへ戻る", "en": "Back to Title", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1320, 40, 421, 29], "jp": "主人公の氏名を入力して下さい。", "en": "Enter the protagonist's name.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "option_00": [
+   {"id": "footer.1", "box": [70, 1046, 159, 34], "jp": "項目選択", "en": "Select Item", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [290, 1046, 364, 34], "jp": "表示速度と音量の変更", "en": "Change Speed / Volume", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [714, 1046, 156, 34], "jp": "音声切替", "en": "Switch Voice", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [930, 1046, 130, 34], "jp": "初期化", "en": "Reset", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.5", "box": [1177, 1046, 194, 34], "jp": "ページ切替", "en": "Switch Page", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.6", "box": [1430, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1436, 40, 305, 29], "jp": "環境設定を変更します。", "en": "Change the game settings.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "qload_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [223, 1046, 95, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [434, 1046, 186, 34], "jp": "ページ送り", "en": "Turn Page", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [680, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1157, 88, 457, 30], "jp": "ロードするデータを選択して下さい。", "en": "Select the data to load.", "align": "left", "max_size": 25, "font": "gothic_bold", "bg": "box"}
+  ],
+  "sp_dictionary_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [222, 1046, 97, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [433, 1046, 188, 34], "jp": "五十音切替", "en": "Switch Kana Row", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [680, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [964, 40, 777, 29], "jp": "登録された単語を選択すると、右側に解説が表示されます。", "en": "Select a registered word to show its explanation on the right.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "sp_gallery_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [223, 1046, 92, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [374, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1290, 40, 451, 29], "jp": "イベントグラフィックを鑑賞します。", "en": "View event graphics.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "sp_menu_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [222, 1046, 93, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [374, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1258, 40, 483, 29], "jp": "スペシャルコンテンツを閲覧します。", "en": "Browse the special contents.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "sp_movie_00_01": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [223, 1046, 92, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [374, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [890, 40, 851, 29], "jp": "サムネイルを選択すると、ムービーが全画面表示で表示されます。", "en": "Select a thumbnail to play the movie full screen.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "sp_profile_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [223, 1046, 97, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [434, 1046, 187, 34], "jp": "ページ切替", "en": "Switch Page", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [680, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1203, 40, 538, 29], "jp": "キャラクターのプロフィールを閲覧します。", "en": "View character profiles.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1, "color": "#2a2b2e", "bg": "box"}
+  ],
+  "sp_sound_00": [
+   {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.2", "box": [222, 1046, 264, 34], "jp": "再生／一時停止", "en": "Play / Pause", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.3", "box": [545, 1046, 94, 34], "jp": "停止", "en": "Stop", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.4", "box": [755, 1046, 185, 34], "jp": "ページ送り", "en": "Turn Page", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "footer.5", "box": [1000, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "guide", "box": [1496, 40, 245, 29], "jp": "楽曲を鑑賞します。", "en": "Listen to the music.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "sp_profile_02_ch0": [
+   {"id": "ch0.1.blue", "box": [72, 12, 620, 46], "erase": [66, 1, 654, 68], "bg": "fill:#ffffff00", "jp": "名前", "en": "Name", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch0.1.dark", "box": [72, 82, 620, 46], "erase": [66, 71, 654, 68], "bg": "fill:#191d2200", "jp": "名前", "en": "Name", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch0.1.dark_edge", "box": [72, 152, 620, 46], "erase": [66, 141, 654, 68], "bg": "fill:#ffffff00", "jp": "名前", "en": "Name", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch0.1.off", "box": [72, 222, 620, 46], "erase": [66, 211, 654, 68], "bg": "fill:#92979b00", "jp": "名前", "en": "Name", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch0.2.blue", "box": [72, 292, 620, 46], "erase": [66, 281, 654, 68], "bg": "fill:#ffffff00", "jp": "誕生日", "en": "Birthday", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch0.2.dark", "box": [72, 362, 620, 46], "erase": [66, 351, 654, 68], "bg": "fill:#191d2200", "jp": "誕生日", "en": "Birthday", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch0.2.dark_edge", "box": [72, 432, 620, 46], "erase": [66, 421, 654, 68], "bg": "fill:#ffffff00", "jp": "誕生日", "en": "Birthday", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch0.2.off", "box": [72, 502, 620, 46], "erase": [66, 491, 654, 68], "bg": "fill:#92979b00", "jp": "誕生日", "en": "Birthday", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch0.3.blue", "box": [72, 572, 620, 46], "erase": [66, 561, 654, 68], "bg": "fill:#ffffff00", "jp": "趣味", "en": "Hobbies", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch0.3.dark", "box": [72, 642, 620, 46], "erase": [66, 631, 654, 68], "bg": "fill:#191d2200", "jp": "趣味", "en": "Hobbies", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch0.3.dark_edge", "box": [72, 712, 620, 46], "erase": [66, 701, 654, 68], "bg": "fill:#ffffff00", "jp": "趣味", "en": "Hobbies", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch0.3.off", "box": [72, 782, 620, 46], "erase": [66, 771, 654, 68], "bg": "fill:#92979b00", "jp": "趣味", "en": "Hobbies", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch0.4.blue", "box": [72, 852, 620, 46], "erase": [66, 841, 654, 68], "bg": "fill:#ffffff00", "jp": "特技", "en": "Special skill", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch0.4.dark", "box": [72, 922, 620, 46], "erase": [66, 911, 654, 68], "bg": "fill:#191d2200", "jp": "特技", "en": "Special skill", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch0.4.dark_edge", "box": [72, 992, 620, 46], "erase": [66, 981, 654, 68], "bg": "fill:#ffffff00", "jp": "特技", "en": "Special skill", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch0.4.off", "box": [72, 1062, 620, 46], "erase": [66, 1051, 654, 68], "bg": "fill:#92979b00", "jp": "特技", "en": "Special skill", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch0.5.blue", "box": [72, 1132, 620, 46], "erase": [66, 1121, 654, 68], "bg": "fill:#ffffff00", "jp": "貴方の秘密を教えて", "en": "Tell me your secret", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch0.5.dark", "box": [72, 1202, 620, 46], "erase": [66, 1191, 654, 68], "bg": "fill:#191d2200", "jp": "貴方の秘密を教えて", "en": "Tell me your secret", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch0.5.dark_edge", "box": [72, 1272, 620, 46], "erase": [66, 1261, 654, 68], "bg": "fill:#ffffff00", "jp": "貴方の秘密を教えて", "en": "Tell me your secret", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch0.5.off", "box": [72, 1342, 620, 46], "erase": [66, 1331, 654, 68], "bg": "fill:#92979b00", "jp": "貴方の秘密を教えて", "en": "Tell me your secret", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false}
+  ],
+  "sp_profile_02_ch1": [
+   {"id": "ch1.1.blue", "box": [72, 12, 620, 46], "erase": [66, 1, 654, 68], "bg": "fill:#ffffff00", "jp": "励まして", "en": "Encourage me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch1.1.dark", "box": [72, 82, 620, 46], "erase": [66, 71, 654, 68], "bg": "fill:#191d2200", "jp": "励まして", "en": "Encourage me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch1.1.dark_edge", "box": [72, 152, 620, 46], "erase": [66, 141, 654, 68], "bg": "fill:#ffffff00", "jp": "励まして", "en": "Encourage me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch1.1.off", "box": [72, 222, 620, 46], "erase": [66, 211, 654, 68], "bg": "fill:#92979b00", "jp": "励まして", "en": "Encourage me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch1.2.blue", "box": [72, 292, 620, 46], "erase": [66, 281, 654, 68], "bg": "fill:#ffffff00", "jp": "褒めて", "en": "Praise me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch1.2.dark", "box": [72, 362, 620, 46], "erase": [66, 351, 654, 68], "bg": "fill:#191d2200", "jp": "褒めて", "en": "Praise me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch1.2.dark_edge", "box": [72, 432, 620, 46], "erase": [66, 421, 654, 68], "bg": "fill:#ffffff00", "jp": "褒めて", "en": "Praise me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch1.2.off", "box": [72, 502, 620, 46], "erase": [66, 491, 654, 68], "bg": "fill:#92979b00", "jp": "褒めて", "en": "Praise me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch1.3.blue", "box": [72, 572, 620, 46], "erase": [66, 561, 654, 68], "bg": "fill:#ffffff00", "jp": "告白して", "en": "Confess to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch1.3.dark", "box": [72, 642, 620, 46], "erase": [66, 631, 654, 68], "bg": "fill:#191d2200", "jp": "告白して", "en": "Confess to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch1.3.dark_edge", "box": [72, 712, 620, 46], "erase": [66, 701, 654, 68], "bg": "fill:#ffffff00", "jp": "告白して", "en": "Confess to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch1.3.off", "box": [72, 782, 620, 46], "erase": [66, 771, 654, 68], "bg": "fill:#92979b00", "jp": "告白して", "en": "Confess to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch1.4.blue", "box": [72, 852, 620, 46], "erase": [66, 841, 654, 68], "bg": "fill:#ffffff00", "jp": "子供になって", "en": "Act like a child", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch1.4.dark", "box": [72, 922, 620, 46], "erase": [66, 911, 654, 68], "bg": "fill:#191d2200", "jp": "子供になって", "en": "Act like a child", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch1.4.dark_edge", "box": [72, 992, 620, 46], "erase": [66, 981, 654, 68], "bg": "fill:#ffffff00", "jp": "子供になって", "en": "Act like a child", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch1.4.off", "box": [72, 1062, 620, 46], "erase": [66, 1051, 654, 68], "bg": "fill:#92979b00", "jp": "子供になって", "en": "Act like a child", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch1.5.blue", "box": [72, 1132, 620, 46], "erase": [66, 1121, 654, 68], "bg": "fill:#ffffff00", "jp": "お祝いして", "en": "Celebrate me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch1.5.dark", "box": [72, 1202, 620, 46], "erase": [66, 1191, 654, 68], "bg": "fill:#191d2200", "jp": "お祝いして", "en": "Celebrate me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch1.5.dark_edge", "box": [72, 1272, 620, 46], "erase": [66, 1261, 654, 68], "bg": "fill:#ffffff00", "jp": "お祝いして", "en": "Celebrate me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch1.5.off", "box": [72, 1342, 620, 46], "erase": [66, 1331, 654, 68], "bg": "fill:#92979b00", "jp": "お祝いして", "en": "Celebrate me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false}
+  ],
+  "sp_profile_02_ch2": [
+   {"id": "ch2.1.blue", "box": [72, 12, 620, 46], "erase": [66, 1, 654, 68], "bg": "fill:#ffffff00", "jp": "弱音を吐いて", "en": "Show your weakness", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch2.1.dark", "box": [72, 82, 620, 46], "erase": [66, 71, 654, 68], "bg": "fill:#191d2200", "jp": "弱音を吐いて", "en": "Show your weakness", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch2.1.dark_edge", "box": [72, 152, 620, 46], "erase": [66, 141, 654, 68], "bg": "fill:#ffffff00", "jp": "弱音を吐いて", "en": "Show your weakness", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch2.1.off", "box": [72, 222, 620, 46], "erase": [66, 211, 654, 68], "bg": "fill:#92979b00", "jp": "弱音を吐いて", "en": "Show your weakness", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch2.2.blue", "box": [72, 292, 620, 46], "erase": [66, 281, 654, 68], "bg": "fill:#ffffff00", "jp": "怒って", "en": "Get angry at me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch2.2.dark", "box": [72, 362, 620, 46], "erase": [66, 351, 654, 68], "bg": "fill:#191d2200", "jp": "怒って", "en": "Get angry at me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch2.2.dark_edge", "box": [72, 432, 620, 46], "erase": [66, 421, 654, 68], "bg": "fill:#ffffff00", "jp": "怒って", "en": "Get angry at me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch2.2.off", "box": [72, 502, 620, 46], "erase": [66, 491, 654, 68], "bg": "fill:#92979b00", "jp": "怒って", "en": "Get angry at me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch2.3.blue", "box": [72, 572, 620, 46], "erase": [66, 561, 654, 68], "bg": "fill:#ffffff00", "jp": "嘘をついて", "en": "Tell me a lie", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch2.3.dark", "box": [72, 642, 620, 46], "erase": [66, 631, 654, 68], "bg": "fill:#191d2200", "jp": "嘘をついて", "en": "Tell me a lie", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch2.3.dark_edge", "box": [72, 712, 620, 46], "erase": [66, 701, 654, 68], "bg": "fill:#ffffff00", "jp": "嘘をついて", "en": "Tell me a lie", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch2.3.off", "box": [72, 782, 620, 46], "erase": [66, 771, 654, 68], "bg": "fill:#92979b00", "jp": "嘘をついて", "en": "Tell me a lie", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch2.4.blue", "box": [72, 852, 620, 46], "erase": [66, 841, 654, 68], "bg": "fill:#ffffff00", "jp": "慰めて", "en": "Comfort me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch2.4.dark", "box": [72, 922, 620, 46], "erase": [66, 911, 654, 68], "bg": "fill:#191d2200", "jp": "慰めて", "en": "Comfort me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch2.4.dark_edge", "box": [72, 992, 620, 46], "erase": [66, 981, 654, 68], "bg": "fill:#ffffff00", "jp": "慰めて", "en": "Comfort me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch2.4.off", "box": [72, 1062, 620, 46], "erase": [66, 1051, 654, 68], "bg": "fill:#92979b00", "jp": "慰めて", "en": "Comfort me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch2.5.blue", "box": [72, 1132, 620, 46], "erase": [66, 1121, 654, 68], "bg": "fill:#ffffff00", "jp": "謝って", "en": "Apologize to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch2.5.dark", "box": [72, 1202, 620, 46], "erase": [66, 1191, 654, 68], "bg": "fill:#191d2200", "jp": "謝って", "en": "Apologize to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch2.5.dark_edge", "box": [72, 1272, 620, 46], "erase": [66, 1261, 654, 68], "bg": "fill:#ffffff00", "jp": "謝って", "en": "Apologize to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch2.5.off", "box": [72, 1342, 620, 46], "erase": [66, 1331, 654, 68], "bg": "fill:#92979b00", "jp": "謝って", "en": "Apologize to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false}
+  ],
+  "sp_profile_02_ch3": [
+   {"id": "ch3.1.blue", "box": [72, 12, 620, 46], "erase": [66, 1, 654, 68], "bg": "fill:#ffffff00", "jp": "世界最後の日には何をする？", "en": "What would you do on the last day of the world?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch3.1.dark", "box": [72, 82, 620, 46], "erase": [66, 71, 654, 68], "bg": "fill:#191d2200", "jp": "世界最後の日には何をする？", "en": "What would you do on the last day of the world?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch3.1.dark_edge", "box": [72, 152, 620, 46], "erase": [66, 141, 654, 68], "bg": "fill:#ffffff00", "jp": "世界最後の日には何をする？", "en": "What would you do on the last day of the world?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch3.1.off", "box": [72, 222, 620, 46], "erase": [66, 211, 654, 68], "bg": "fill:#92979b00", "jp": "世界最後の日には何をする？", "en": "What would you do on the last day of the world?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch3.2.blue", "box": [72, 292, 620, 46], "erase": [66, 281, 654, 68], "bg": "fill:#ffffff00", "jp": "朝起きて自分が女になっていたらどうする？", "en": "What would you do if you woke up as a woman?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch3.2.dark", "box": [72, 362, 620, 46], "erase": [66, 351, 654, 68], "bg": "fill:#191d2200", "jp": "朝起きて自分が女になっていたらどうする？", "en": "What would you do if you woke up as a woman?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch3.2.dark_edge", "box": [72, 432, 620, 46], "erase": [66, 421, 654, 68], "bg": "fill:#ffffff00", "jp": "朝起きて自分が女になっていたらどうする？", "en": "What would you do if you woke up as a woman?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch3.2.off", "box": [72, 502, 620, 46], "erase": [66, 491, 654, 68], "bg": "fill:#92979b00", "jp": "朝起きて自分が女になっていたらどうする？", "en": "What would you do if you woke up as a woman?", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 25, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch3.3.blue", "box": [72, 572, 620, 46], "erase": [66, 561, 654, 68], "bg": "fill:#ffffff00", "jp": "で、どうだった？（真相を経ての感想）", "en": "So, how was it? (After the truth)", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch3.3.dark", "box": [72, 642, 620, 46], "erase": [66, 631, 654, 68], "bg": "fill:#191d2200", "jp": "で、どうだった？（真相を経ての感想）", "en": "So, how was it? (After the truth)", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch3.3.dark_edge", "box": [72, 712, 620, 46], "erase": [66, 701, 654, 68], "bg": "fill:#ffffff00", "jp": "で、どうだった？（真相を経ての感想）", "en": "So, how was it? (After the truth)", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch3.3.off", "box": [72, 782, 620, 46], "erase": [66, 771, 654, 68], "bg": "fill:#92979b00", "jp": "で、どうだった？（真相を経ての感想）", "en": "So, how was it? (After the truth)", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch3.4.blue", "box": [72, 852, 620, 46], "erase": [66, 841, 654, 68], "bg": "fill:#ffffff00", "jp": "キスして", "en": "Kiss me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch3.4.dark", "box": [72, 922, 620, 46], "erase": [66, 911, 654, 68], "bg": "fill:#191d2200", "jp": "キスして", "en": "Kiss me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch3.4.dark_edge", "box": [72, 992, 620, 46], "erase": [66, 981, 654, 68], "bg": "fill:#ffffff00", "jp": "キスして", "en": "Kiss me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch3.4.off", "box": [72, 1062, 620, 46], "erase": [66, 1051, 654, 68], "bg": "fill:#92979b00", "jp": "キスして", "en": "Kiss me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false},
+   {"id": "ch3.5.blue", "box": [72, 1132, 620, 46], "erase": [66, 1121, 654, 68], "bg": "fill:#ffffff00", "jp": "プロポーズして", "en": "Propose to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0076ff", "outline": [2, "#ffffff"]},
+   {"id": "ch3.5.dark", "box": [72, 1202, 620, 46], "erase": [66, 1191, 654, 68], "bg": "fill:#191d2200", "jp": "プロポーズして", "en": "Propose to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#191d22", "outline": false},
+   {"id": "ch3.5.dark_edge", "box": [72, 1272, 620, 46], "erase": [66, 1261, 654, 68], "bg": "fill:#ffffff00", "jp": "プロポーズして", "en": "Propose to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#0f1315", "outline": [1, "#dbe0e5"]},
+   {"id": "ch3.5.off", "box": [72, 1342, 620, 46], "erase": [66, 1331, 654, 68], "bg": "fill:#92979b00", "jp": "プロポーズして", "en": "Propose to me", "font": "georgiab.ttf", "align": "left", "valign": "cap", "max_size": 30, "min_size": 20, "color": "#92979b", "outline": false}
+  ],
+  "status_00": [
+   {"id": "guide", "box": [1022, 40, 737, 29], "jp": "主人公のステータスとキャラクターの好感度を確認します", "en": "Check the protagonist's status and the characters' affection.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "sp_memory_00": [
+   {"id": "guide", "box": [772, 40, 969, 29], "jp": "フローチャートを閲覧します。開放済のシナリオはリプレイすることができます。", "en": "View the flowchart. Unlocked scenarios can be replayed.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1},
+   {"id": "icon.locked", "box": [404, 966, 100, 34], "jp": "未開放", "en": "Locked", "max_size": 26},
+   {"id": "icon.unlocked", "box": [685, 966, 110, 34], "jp": "開放済", "en": "Unlocked", "max_size": 26}
+  ],
+  "sp_bp_00": [
+   {"id": "guide", "box": [1331, 40, 410, 29], "jp": "アナザーシナリオを閲覧します。", "en": "View the alternate scenarios.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
+  ],
+  "adv_menu01": [
+   {"id": "save", "box": [291, 24, 301, 32], "jp": "お話を記録します。", "en": "Save your progress.", "max_size": 24},
+   {"id": "load", "box": [291, 188, 301, 32], "jp": "お話を読み込みます。", "en": "Load your progress.", "max_size": 24},
+   {"id": "backlog", "box": [290, 352, 302, 32], "jp": "履歴を確認します。", "en": "View the history.", "max_size": 24},
+   {"id": "status", "box": [289, 516, 303, 32], "jp": "好感度を確認します。", "en": "Check affection levels.", "max_size": 24},
+   {"id": "dictionary", "box": [905, 24, 311, 32], "jp": "辞書を閲覧します。", "en": "Browse the dictionary.", "max_size": 24},
+   {"id": "option", "box": [905, 188, 311, 32], "jp": "環境設定を変更します。", "en": "Change the game settings.", "max_size": 24},
+   {"id": "jump", "box": [906, 351, 310, 33], "jp": "次の選択肢まで飛ばします。", "en": "Skip to the next choice.", "max_size": 24},
+   {"id": "title", "box": [908, 517, 308, 31], "jp": "タイトルに戻ります。", "en": "Return to the title.", "max_size": 24},
+   {"id": "backlog_s", "box": [296, 686, 286, 28], "jp": "履歴を確認します。", "en": "View the history.", "max_size": 21},
+   {"id": "dictionary_s", "box": [295, 776, 287, 28], "jp": "辞書を閲覧します。", "en": "Browse the dictionary.", "max_size": 21},
+   {"id": "option_s", "box": [295, 866, 287, 28], "jp": "環境設定を変更します。", "en": "Change the game settings.", "max_size": 21},
+   {"id": "backlog_g", "box": [902, 684, 290, 32], "jp": "履歴を確認します。", "en": "View the history.", "max_size": 24},
+   {"id": "dictionary_g", "box": [901, 774, 291, 32], "jp": "辞書を閲覧します。", "en": "Browse the dictionary.", "max_size": 24},
+   {"id": "option_g", "box": [901, 864, 291, 32], "jp": "環境設定を変更します。", "en": "Change the game settings.", "max_size": 24},
+   {"id": "back", "box": [906, 965, 310, 31], "jp": "前の画面に戻ります。", "en": "Return to the previous screen.", "max_size": 24}
+  ],
+  "sp_menu_01": [
+   {"id": "cap.profile", "box": [82, 118, 550, 38], "jp": "キャラクターのプロフィールを閲覧します", "en": "View character profiles", "align": "center", "max_size": 26, "also": [[792, 118, 550, 38]]},
+   {"id": "cap.event", "box": [82, 322, 550, 40], "jp": "イベントグラフィックを鑑賞します", "en": "View event graphics", "align": "center", "max_size": 26, "also": [[792, 322, 550, 40]]},
+   {"id": "cap.sound", "box": [82, 531, 550, 37], "jp": "音楽を鑑賞します", "en": "Listen to the music", "align": "center", "max_size": 26, "also": [[792, 531, 550, 37]]},
+   {"id": "cap.blackpost", "box": [82, 738, 550, 36], "jp": "アナザーシナリオを閲覧します", "en": "View the alternate scenarios", "align": "center", "max_size": 26, "also": [[792, 738, 550, 36]]},
+   {"id": "cap.flowchart", "box": [82, 944, 550, 36], "jp": "フローチャートを確認します", "en": "Check the flowchart", "align": "center", "max_size": 26, "also": [[792, 944, 550, 36]]},
+   {"id": "cap.movie", "box": [82, 1150, 550, 36], "jp": "ムービーを鑑賞します", "en": "Watch the movies", "align": "center", "max_size": 26, "also": [[792, 1150, 550, 36]]},
+   {"id": "cap.dictionary", "box": [82, 1356, 550, 36], "jp": "辞書を閲覧します", "en": "Browse the dictionary", "align": "center", "max_size": 26, "also": [[792, 1356, 550, 36]]}
+  ],
+  "option_01": [
+   {"id": "tab.system", "box": [367, 20, 188, 32], "jp": "システムの設定", "en": "System Settings", "max_size": 22},
+   {"id": "tab.volume", "box": [938, 20, 188, 32], "jp": "各種音量の設定", "en": "Volume Settings", "max_size": 22},
+   {"id": "help.speed", "box": [352, 230, 414, 30], "jp": "メッセージの表示速度を設定します", "en": "Set the message display speed.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 226, 414, 38]},
+   {"id": "help.auto", "box": [352, 311, 488, 30], "jp": "メッセージの自動表示の速度を設定します", "en": "Set the auto mode speed.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 307, 488, 38]},
+   {"id": "help.skip", "box": [352, 390, 408, 30], "jp": "既読と未読のスキップを設定します", "en": "Set which text can be skipped.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 386, 408, 38]},
+   {"id": "help.cancel", "box": [352, 471, 460, 30], "jp": "選択肢で自動的にスキップを解除します", "en": "Stop skipping automatically at choices.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 467, 460, 38]},
+   {"id": "help.touch", "box": [352, 549, 384, 30], "jp": "画面をタッチして操作を行います", "en": "Operate by touching the screen.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 545, 384, 38]},
+   {"id": "help.face", "box": [352, 628, 493, 30], "jp": "主人公の顔グラフィックの表示を設定します", "en": "Set the protagonist's face display.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 624, 493, 38]},
+   {"id": "help.omikuji", "box": [352, 709, 405, 30], "jp": "ゲーム起動時におみくじを引きます", "en": "Draw an omikuji at game start.", "max_size": 22, "outline": [6, "#ffffff"], "color": "#2b2c30", "erase": [340, 705, 405, 38]}
+  ],
+  "option_02": [
+   {"id": "voice", "box": [400, 8, 300, 28], "jp": "音声の音量を設定します", "en": "Set the voice volume", "max_size": 23},
+   {"id": "bgm", "box": [400, 87, 300, 30], "jp": "BGMの音量を設定します", "en": "Set the BGM volume", "max_size": 23},
+   {"id": "se", "box": [400, 168, 300, 29], "jp": "効果音の音量を設定します", "en": "Set the sound effect volume", "max_size": 23},
+   {"id": "voice_onoff", "box": [854, 223, 560, 30], "jp": "音声のON・OFFをキャラクターごとに切り替えます", "en": "Switch voices ON/OFF for each character", "max_size": 23}
+  ],
+  "nameentry_01": [
+   {"id": "label.family", "box": [53, 25, 285, 30], "jp": "苗字 - Family Name -", "en": "Family Name", "max_size": 25, "color": "#47cdff", "also": [[449, 25, 285, 30]]},
+   {"id": "label.first", "box": [54, 172, 285, 30], "jp": "名前 - First Name -", "en": "First Name", "max_size": 25, "color": "#4ed0ff", "also": [[450, 172, 285, 30]]},
+   {"id": "btn.ok", "box": [1036, 29, 126, 26], "jp": "設定完了", "en": "Done", "max_size": 22, "also": [[1036, 115, 126, 26]]},
+   {"id": "btn.reset", "box": [1091, 200, 100, 27], "jp": "初期化", "en": "Clear", "max_size": 22, "also": [[1091, 286, 100, 27]]},
+   {"id": "btn.delete", "box": [1100, 373, 74, 27], "jp": "削除", "en": "Erase", "max_size": 22, "also": [[1100, 459, 74, 27]]},
+   {"id": "tab.alpha", "box": [0, 866, 64, 56], "jp": "英", "en": "ABC", "font": "serif", "align": "center", "max_size": 40, "color": "#40464a", "outline": [2, "#ffffff"]},
+   {"id": "tab.num", "box": [161, 866, 64, 56], "jp": "数", "en": "123", "font": "serif", "align": "center", "max_size": 40, "color": "#40464a", "outline": [2, "#ffffff"]},
+   {"id": "tab.sym", "box": [329, 866, 64, 56], "jp": "記", "en": "Sym", "font": "serif", "align": "center", "max_size": 40, "color": "#40464a", "outline": [2, "#ffffff"]}
+  ],
+  "status_01": [
+   {"id": "affection", "box": [112, 82, 110, 38], "jp": "好感度", "en": "Affection", "font": "serif", "align": "center", "max_size": 27},
+   {"id": "awakening", "box": [157, 516, 130, 38], "jp": "覚醒値", "en": "Awakening", "font": "serif", "align": "center", "max_size": 27}
+  ],
+  "sp_memory_01": [
+   {"id": "end.ruin", "box": [362, 372, 96, 46], "jp": "滅亡", "en": "Ruin", "font": "serif", "align": "center", "max_size": 34},
+   {"id": "end.truth", "box": [512, 372, 98, 46], "jp": "真相", "en": "Truth", "font": "serif", "align": "center", "max_size": 34},
+   {"id": "end.chaos", "box": [662, 372, 94, 46], "jp": "混沌", "en": "Chaos", "font": "serif", "align": "center", "max_size": 34},
+   {"id": "end.return", "box": [812, 372, 94, 46], "jp": "帰還", "en": "Return", "font": "serif", "align": "center", "max_size": 34},
+   {"id": "end.finale", "box": [806, 494, 130, 44], "jp": "大団円", "en": "Finale", "font": "serif", "align": "center", "max_size": 34}
+  ],
+  "help": [
+   {"id": "row0.1", "box": [81, 23, 237, 34], "jp": "カーソルの移動", "en": "Move Cursor", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row0.2", "box": [378, 23, 93, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row0.3", "box": [530, 23, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row2.1", "box": [70, 151, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row3.1", "box": [70, 215, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row3.2", "box": [222, 215, 300, 34], "jp": "決定／手紙を読む", "en": "Confirm / Read Letter", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row3.3", "box": [635, 215, 196, 34], "jp": "手紙の切替", "en": "Switch Letter", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row3.4", "box": [890, 215, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row4.1", "box": [69, 279, 158, 34], "jp": "文字送り", "en": "Next Text", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row4.2", "box": [286, 279, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row5.1", "box": [70, 343, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row5.2", "box": [222, 343, 93, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row5.3", "box": [374, 343, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row6.1", "box": [70, 407, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row6.2", "box": [222, 407, 328, 34], "jp": "決定／ムービー再生", "en": "Confirm / Play Movie", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row6.3", "box": [664, 407, 195, 34], "jp": "ページ切替", "en": "Switch Page", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row6.4", "box": [918, 407, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row7.1", "box": [70, 471, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row7.2", "box": [222, 471, 98, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row7.3", "box": [433, 471, 262, 34], "jp": "キャラクター切替", "en": "Switch Character", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row7.4", "box": [754, 471, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row8.1", "box": [70, 535, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row8.2", "box": [222, 535, 300, 34], "jp": "決定／手紙を読む", "en": "Confirm / Read Letter", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row8.3", "box": [635, 535, 196, 34], "jp": "手紙の切替", "en": "Switch Letter", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row8.4", "box": [890, 535, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row9.1", "box": [70, 599, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row9.2", "box": [222, 599, 173, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},
+   {"id": "row1.1", "box": [30, 86, 106, 36], "jp": "ピンチイン", "en": "Pinch In", "max_size": 27, "erase": [27, 86, 152, 36]},
+   {"id": "row1.2", "box": [138, 86, 160, 36], "jp": "：縮小", "en": ": Zoom Out", "max_size": 27, "erase": [180, 86, 118, 36]},
+   {"id": "row1.3", "box": [300, 86, 130, 36], "jp": "ピンチアウト", "en": "Pinch Out", "max_size": 27, "erase": [297, 86, 172, 36]},
+   {"id": "row1.4", "box": [434, 86, 160, 36], "jp": "：拡大", "en": ": Zoom In", "max_size": 27, "erase": [476, 86, 122, 36]},
+   {"id": "row1.5", "box": [703, 86, 100, 36], "jp": "／フリック", "en": "/ Flick", "max_size": 27, "erase": [700, 86, 148, 36]},
+   {"id": "row1.6", "box": [806, 86, 226, 36], "jp": "：画面切替", "en": ": Switch Screen", "max_size": 27, "erase": [852, 86, 160, 36]},
+   {"id": "row1.7", "box": [1092, 86, 234, 36], "jp": "説明を非表示", "en": "Hide Explanation", "max_size": 27},
+   {"id": "row1.8", "box": [1381, 86, 301, 36], "jp": "タッチモードへ移行", "en": "Switch to Touch Mode", "max_size": 27},
+   {"id": "row1.9", "box": [1734, 86, 150, 36], "jp": "戻る", "en": "Back", "max_size": 27}
+  ],
+  "adv_05": [
+   {"id": "select.heading", "box": [760, 120, 405, 60], "jp": "どうしよう？", "en": "What should I do?", "font": "serif", "align": "center", "valign": "cap", "max_size": 46, "pad": 0, "thr": 90, "grow": 3, "outline": [3, "#ffffff"], "erase": [806, 118, 312, 63]},
+   {"id": "select.heading.2", "box": [760, 692, 405, 60], "jp": "どうしよう？", "en": "What should I do?", "font": "serif", "align": "center", "valign": "cap", "max_size": 46, "pad": 0, "thr": 90, "grow": 3, "outline": [3, "#ffffff"], "erase": [806, 690, 312, 63]}
+  ],
+  "title_00": [
+   {"id": "press.bar", "box": [1397, 525, 506, 30], "erase": [1391, 521, 520, 38], "jp": "＋ボタンを押すか、画面をタッチしてください", "en": "Press the + button or touch the screen.", "size": 25, "align": "center", "note": "The blue strip below is overlaid on this bar in game (texture offset: strip = bar - 770 px in x, + 582 px in y). Both copies must use the SAME size/align and boxes related by that offset, or a ghost shows."},
+   {"id": "press.blue", "box": [627, 1107, 506, 30], "erase": [615, 1105, 526, 36], "jp": "＋ボタンを押すか、画面をタッチしてください", "en": "Press the + button or touch the screen.", "size": 25, "align": "center", "color": "#ffffff"}
+  ]
+ }
+}

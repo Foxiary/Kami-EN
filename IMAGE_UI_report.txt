@@ -1,0 +1,97 @@
+ẢNH UI (tên file .png được layout tham chiếu). Đây là ẢNH, không phải chữ đọc được:
+
+[adv]
+  adv_00.png   <- layout: Textbox
+  adv_00_other.png   <- layout: Textbox_other
+  adv_00_other2.png   <- layout: Textbox_other_2
+  adv_01.png   <- layout: ADV_all, ADV_auto, ADV_jump, ADV_read
+  adv_02.png   <- layout: ADV_cursor
+  adv_03.png   <- layout: ADV_CGClick, ADV_cancel, ADV_menu, ADV_no
+  adv_04.png   <- layout: ADV_gauge, Textbox
+  adv_05.png   <- layout: ADV_select2, ADV_select3, ADV_select4
+  adv_06.png   <- layout: ADV_select
+  adv_08.png   <- layout: ADV_moshikami, ADV_select2
+  adv_09.png   <- layout: ADV_mparts
+  adv_10.png   <- layout: Textbox_other_2
+  adv_dictionary00.png   <- layout: ADV_dictionary
+  adv_item00.png   <- layout: ADV_item
+  adv_menu00.png   <- layout: ADV_menu, ADV_menu_memory
+  adv_menu01.png   <- layout: menu_back, menu_backlog, menu_backlog_m, menu_dictionary
+  adv_menu02.png   <- layout: ADV_menu2
+
+[back.png]
+  back.png   <- layout: !_back
+
+[backlog]
+  backlog_00.png   <- layout: backlog
+  backlog_00_02.png   <- layout: History_monologue
+  backlog_01_01.png   <- layout: backlog_box1
+  backlog_01_02.png   <- layout: backlog_box2
+  backlog_01_03.png   <- layout: backlog_box3
+  backlog_02.png   <- layout: backlog_back, backlog_voice
+  backlog_03.png   <- layout: backlog_scroll
+  backlog_04.png   <- layout: backlogbox
+
+[buttonset]
+  buttonset_00.png   <- layout: ADV_menu2, ADV_touch2, Textbox_other_2, monologue
+
+[monologue]
+  monologue_00.png   <- layout: monologue
+
+[option]
+  option_00.png   <- layout: option_01
+  option_01.png   <- layout: option_02, option_corsor, option_item1_1, option_item1_2
+  option_02.png   <- layout: option3, option_cursor2, option_cursor3, option_voice
+  option_03_ch1.png   <- layout: option_ch1, option_ch2, option_ch3, option_ch4
+  option_03_ch2.png   <- layout: option_ch5, option_ch6, option_ch7, option_ch8
+  option_04.png   <- layout: option3parts, option_02
+
+[qload]
+  qload_00.png   <- layout: ADV_qload
+  qload_01.png   <- layout: qload_box, qload_down, qload_up, qroad_scroll
+  qload_02.png   <- layout: qload_box
+
+[sp]
+  sp_bp_00.png   <- layout: sp_bp_menu
+  sp_bp_01.png   <- layout: sp_bpmenu_ch1, sp_bpmenu_ch2, sp_bpmenu_ch3, sp_bpmenu_ch4
+  sp_bp_02.png   <- layout: sp_bp_menu
+  sp_bp_03.png   <- layout: sp_bp_menu
+  sp_bp_04.png   <- layout: sp_bp_menu, sp_bpletter_cursor2, sp_bpletter_cursor3
+  sp_bp_05.png   <- layout: sp_bpletter_01off, sp_bpletter_01on, sp_bpletter_02off, sp_bpletter_02on
+  sp_bp_06_01.png   <- layout: sp_bp_menu
+  sp_bp_06_02.png   <- layout: sp_bp_menu
+  sp_bp_06_03.png   <- layout: sp_bp_menu
+  sp_bpscenario_00.png   <- layout: sp_bpscenario
+  sp_bpscenario_01_ch1.png   <- layout: sp_bpscenario
+  sp_bpscenario_01_ch2.png   <- layout: sp_bpscenario
+  sp_dictionary_00.png   <- layout: sp_dictionary
+  sp_dictionary_01.png   <- layout: sp_dictionary, sp_dictionary_cursor1, sp_dictionary_cursor2, sp_dparts
+  sp_dictionary_02.png   <- layout: sp_dictionary_scroll
+  sp_gallery_00.png   <- layout: sp_gallery
+  sp_gallery_01.png   <- layout: sp_gallery_cursor, sp_gmenu_ch1, sp_gmenu_ch2, sp_gmenu_ch3
+  sp_memory_00.png   <- layout: sp_memory
+  sp_memory_01.png   <- layout: ap_memory_ch1, sp_memory, sp_memory_ch1, sp_memory_ch2
+  sp_memory_01_1.png   <- layout: sp_memory_item_ch1, sp_memory_item_ch2, sp_memory_item_ch3, sp_memory_item_ch4
+  sp_memory_02a.png   <- layout: sp_memoryparts1
+  sp_memory_02b.png   <- layout: sp_memoryparts2
+  sp_memory_02c.png   <- layout: sp_memoryparts3
+  sp_menu_00.png   <- layout: sp_menu
+  sp_menu_01.png   <- layout: sp_menu_bps, sp_menu_dictionary, sp_menu_gallery, sp_menu_memory
+  sp_menu_02.png   <- layout: sp_menu, sp_menu_left, sp_menu_right
+  sp_omikuji_00.png   <- layout: sp_omikuji
+  sp_omikuji_01.png   <- layout: sp_omikuji
+  sp_omikuji_02_ch1a.png   <- layout: sp_omikuji
+  sp_omikuji_02_ch1b.png   <- layout: sp_omikuji
+  sp_omikuji_02_ch2a.png   <- layout: sp_omikuji
+  sp_omikuji_02_ch2b.png   <- layout: sp_omikuji
+  sp_omikuji_02_ch3a.png   <- layout: sp_omikuji
+  sp_omikuji_02_ch3b.png   <- layout: sp_omikuji
+  sp_omikuji_03.png   <- layout: sp_oparts1, sp_oparts2
+
+[title]
+  title_00.png   <- layout: title_01, titlebutton
+  title_01.png   <- layout: title_02
+  title_02.png   <- layout: title_02
+  title_03.png   <- layout: title_load, title_option, title_special, title_start
+
+Các ảnh khác được tham chiếu: 3.png, cursor.png, help.png, nameentry_00.png, nameentry_01.png, position_parts.png, sp_movie_00_01.png, sp_movie_01.png, sp_profile_00.png, sp_profile_01.png, sp_profile_03.png, sp_sound_00.png, sp_sound_01.png, sp_sound_02.png, sp_sound_play.png, status_00.png, status_01.png, status_02_01.png, status_02_02.png, status_03.png

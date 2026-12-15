@@ -1,0 +1,16 @@
+# Game files and dumps: bring your own (see README.md)
+source/
+
+# Build output, backups, logs and local saves
+dist/
+dist_backup*/
+save_backups/
+release/
+logs/
+__pycache__/
+*.pyc
+*.bak*
+Translation_EN.backup_*.xlsx
+
+# API keys
+.env

@@ -1,0 +1,19 @@
+{
+ "note": "Short UI labels that patch_metadata.py skips (it only writes sentences). Used by metafix.py, run AFTER BUILD_PATCH. 'index' = IL2CPP string-literal index, 'jp' = the game's own text at that index (checked against the XCI), 'was' = text the sentence pipeline may already have put there, 'en' = what to write. Script text and script tags do not contain any of these strings as identifiers (checked against resources.assets).",
+ "literals": [
+  {"index": 15120, "jp": "ロード", "en": "Load",
+   "why": "Heading of the Load screen. Seen in the user's screenshot, still Japanese after the sentence pipeline."},
+  {"index": 14971, "jp": "セーブ", "en": "Save",
+   "why": "Counterpart heading of the Save screen. Not seen in game yet; 'セーブ' occurs in the scripts only inside // comments."},
+  {"index": 14972, "jp": "セーブデータ{0:D2}", "en": "Save Data {0:D2}",
+   "why": "Slot title in the Load/Save list ('セーブデータ01'). {0:D2} keeps the two-digit slot number. If a slot ever shows no data after this change, the string was also used as a key: remove this entry and re-run."},
+  {"index": 14903, "jp": "システムデータの削除", "en": "System data deletion",
+   "why": "Prefix of the system-data dialogs; the game appends 14739 to it."},
+  {"index": 14904, "jp": "システムデータの記録", "en": "System data save",
+   "why": "Same, for saving."},
+  {"index": 14905, "jp": "システムデータの読込", "en": "System data load",
+   "why": "Seen in the dialog: 'システムデータの読込Completed.'"},
+  {"index": 14739, "jp": "を\n完了しました。", "was": ["Completed."], "en": " completed.",
+   "why": "Shared suffix of those dialogs. The sentence pipeline made it 'Completed.' (no space), which glues onto the prefix; with the leading space it reads 'System data load completed.'"}
+ ]
+}
