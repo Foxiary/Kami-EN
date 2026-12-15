@@ -306,3 +306,17 @@ BẢN 61 - MÀN HỒ SƠ NHÂN VẬT (sp_profile_02_ch0..3 và điều kiện m�
   Build: metadata 631 -> 647 chuỗi (ui 71 -> 87, tất cả ghi tại chỗ). resources.assets KHÔNG đổi (sha256 trùng trước/sau, mã build 0abe18a7f9dc), nên con trỏ trong
   save vẫn đúng. Đã chép 4 bundle + global-metadata.dat vào thư mod Ryujinx (SHA-256 khớp); sao lưu bản metadata cũ ở dist_backup_installed_<giờ>. Chưa xem trong game.
   Còn tiếng Nhật trên màn này: nội dung hồ sơ (các dòng trả lời khi đã mở khoá) chưa khảo sát; chữ trong khung phải đang trống vì mục còn khoá.
+
+BẢN 62 - REPO GITHUB VÀ RELEASE (16/12/2026):
+  Thư mục này nay là repo git: https://github.com/Foxiary/Kami-EN (công khai, nhánh main). .gitignore loại source\, dist\, dist_backup*\, save_backups\,
+  release\, logs\, *.bak*, Translation_EN.backup_*.xlsx và .env. Khi commit chỉ thêm file theo tên (không "git add -A"), kiểm lại bằng git status trước khi push.
+  Release v0.1.0-test: KamiEN-v0.1.0-test.zip (KamiEN\romfs\Data\..., 37 file, trùng từng byte với thư mục mod Ryujinx đang cài) + SHA256SUMS + offset_map.json
+  (bản đồ của build 0abe18a7f9dc, dùng cho save_convert.py).
+  PACK_RELEASE.bat <phiên bản> (PACK_RELEASE.py): đóng zip từ dist\romfs và ĐỌC LẠI từng file trong zip. Ánh xạ đường dẫn: dist\romfs\level0 -> Data\level0,
+  dist\romfs\Data\global-metadata.dat -> Data\Managed\Metadata\global-metadata.dat. Không đóng dist\romfs\Data\resources.resource (bản cũ 228 MB, không thuộc bản vá).
+  Từ chối đóng khi: thiếu file, META_FIX chưa chạy sau lần BUILD_PATCH gần nhất (metafix.py báo còn literal cần ghi), hoặc offset_map.json không cùng build với resources.assets.
+  Thứ tự phát hành: BUILD_PATCH -> META_FIX apply -> UI_IMAGES (và omikuji_art.py build) -> PACK_RELEASE <phiên bản> -> gh release create v<phiên bản> --repo Foxiary/Kami-EN
+  kèm 3 file trong release\.
+  BUILD_AND_INSTALL.bat đã sửa: trước đây chép level0 từ dist\romfs\Data\level0 (không tồn tại, lỗi bị 2>nul nuốt nên level0 không bao giờ được cài) và đặt metadata ở
+  Data\ thay vì Data\Managed\Metadata\. Nay chép từ dist\romfs\level0, đặt metadata đúng chỗ và chạy metafix.py --apply sau build. Chưa chạy bản sửa này (đích vẫn là Eden).
+  Chưa kiểm trong game: omikuji, tiêu đề màn chọn, nhãn hồ sơ nhân vật, nhãn Save/Load, save đã đổi (xem README.md, mục State).
