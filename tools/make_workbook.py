@@ -1,5 +1,5 @@
 """Tạo Translation_EN.xlsx từ kịch bản .kaiso trong resources.assets.
-Dùng:  python make_workbook.py --res /đường/dẫn/resources.assets --kami "kami_xưng_hô.csv" --out Translation_EN.xlsx
+Dùng:  python tools/make_workbook.py --res /đường/dẫn/resources.assets --kami "kami_xưng_hô.csv" --out Translation_EN.xlsx
 Ra thêm dialogue_map.json (ID -> vị trí dòng) để BUILD đọc lại đúng chỗ cần ghi."""
 import argparse, collections, csv, json, re, struct, sys
 import openpyxl

@@ -21,7 +21,7 @@ if "%META%"=="" (
 )
 
 echo Dang dong bo va lien ket tu dien tu %META% ...
-%PY% dict_sync.py --xlsx Translation_EN.xlsx --meta "%META%"
+%PY% tools\dict_sync.py --xlsx Translation_EN.xlsx --meta "%META%"
 if errorlevel 1 (
   echo [ERROR] dict_sync loi, xem thong bao phia tren
   pause

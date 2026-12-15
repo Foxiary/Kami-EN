@@ -7,11 +7,11 @@ strings were translated. That leaves noun-phrase labels in Japanese, e.g. the Lo
 
 This tool is a SEPARATE, optional step that runs after BUILD_PATCH (nothing in the old scripts changes):
 
-    python -I metafix.py                       dry run on dist/romfs/Data/global-metadata.dat (shows what would change)
-    python -I metafix.py --apply               patch that file in place (a copy goes to dist_backup_metafix_<time>)
-    python -I metafix.py --apply --target X    patch another copy too, e.g. the file in the emulator's mod folder
+    python -I tools/metafix.py                       dry run on dist/romfs/Data/global-metadata.dat (shows what would change)
+    python -I tools/metafix.py --apply               patch that file in place (a copy goes to dist_backup_metafix_<time>)
+    python -I tools/metafix.py --apply --target X    patch another copy too, e.g. the file in the emulator's mod folder
 
-The list lives in metadata_extra.json: literal INDEX, the original Japanese (must match the XCI's own
+The list lives in data/metadata_extra.json: literal INDEX, the original Japanese (must match the XCI's own
 metadata at that index, so a wrong index or another game version is refused), the English, and why it is
 safe. A literal is written only when its current text is the Japanese, one of the listed "was" texts (what
 the sentence pipeline already put there) or the English (already done: nothing to do).
@@ -32,11 +32,12 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)          # project folder: config.json, data\, dist\, source\ live here
 SANITY = 0xFAB11BAF
 DEFAULTS = {
     "src": "source/xci_dump/Data/Managed/Metadata/global-metadata.dat",     # straight from the XCI (IVFC-verified)
     "target": "dist/romfs/Data/global-metadata.dat",
-    "sheet": "metadata_extra.json",
+    "sheet": "data/metadata_extra.json",
     "backup_dir": "dist_backup_metafix",
     "log_dir": "logs",
 }
@@ -49,7 +50,7 @@ def utf8_stdout():
 
 
 def path(p):
-    return p if os.path.isabs(p) else os.path.join(HERE, p)
+    return p if os.path.isabs(p) else os.path.join(ROOT, p)
 
 
 class Meta:
@@ -219,7 +220,7 @@ def main():
     sheet = load_sheet(path(a.sheet))
     sp = path(a.src)
     if not os.path.isfile(sp):
-        raise SystemExit("original metadata not found: %s (run `python -I uitex.py extract --match 'Data/Managed/Metadata/*'`)" % sp)
+        raise SystemExit("original metadata not found: %s (run `python -I tools/uitex.py extract --match 'Data/Managed/Metadata/*'`)" % sp)
     src = Meta(open(sp, "rb").read(), "XCI metadata")
     targets = [path(t) for t in (a.target or [DEFAULTS["target"]])]
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")

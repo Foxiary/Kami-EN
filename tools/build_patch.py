@@ -1,6 +1,6 @@
 """BUILD PATCH: đọc Translation_EN.xlsx (cột C) -> ghi lại resources.assets (và level0 nếu có UI)
 vào thư mục out.  Dùng:
-  python build_patch.py --res resources.assets --level0 level0 --xlsx Translation_EN.xlsx --out dist/romfs/Data
+  python tools/build_patch.py --res resources.assets --level0 level0 --xlsx Translation_EN.xlsx --out dist/romfs/Data
 Dòng nào lỗi thẻ thì giữ tiếng Nhật và ghi vào logs/build_errors.txt."""
 import argparse, collections, os, re
 import openpyxl

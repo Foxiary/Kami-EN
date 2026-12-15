@@ -320,3 +320,13 @@ BẢN 62 - REPO GITHUB VÀ RELEASE (16/12/2026):
   BUILD_AND_INSTALL.bat đã sửa: trước đây chép level0 từ dist\romfs\Data\level0 (không tồn tại, lỗi bị 2>nul nuốt nên level0 không bao giờ được cài) và đặt metadata ở
   Data\ thay vì Data\Managed\Metadata\. Nay chép từ dist\romfs\level0, đặt metadata đúng chỗ và chạy metafix.py --apply sau build. Chưa chạy bản sửa này (đích vẫn là Eden).
   Chưa kiểm trong game: omikuji, tiêu đề màn chọn, nhãn hồ sơ nhân vật, nhãn Save/Load, save đã đổi (xem README.md, mục State).
+
+BẢN 62 (tiếp) - SẮP LẠI THƯ MỤC (16/12/2026):
+  Python -> tools\, json/csv -> data\ (ui_images.json, metadata_extra.json, kami_xung_ho.csv, names_extra.csv), ghi chú -> docs\ (README.txt đổi thành
+  docs\NOTES_vi.txt, IMAGE_UI_report.txt). File .bat, config.json và Translation_EN.xlsx vẫn ở thư mục gốc; chạy .bat từ thư mục gốc. Lệnh python gọi trực tiếp
+  nay là: python -I tools\uitex.py ..., python -I tools\omikuji_art.py build, python -X utf8 tools\build_patch.py ... (các mục BẢN cũ phía trên ghi tên file cũ ở gốc).
+  Sửa theo: uitex/metafix/save_convert/PACK_RELEASE lấy thư mục gốc dự án (ROOT) thay vì thư mục của script; config.json khoá ui_images.sheet -> data/ui_images.json;
+  name_check/fix_xungho mặc định data/...csv; find_system_text ghi docs\IMAGE_UI_report.txt; FIND_UI.bat và FIND_SYSTEM.bat chưa từng đặt %PY% nên nay có.
+  Kiểm: build_patch từ tools\ ra resources.assets, level0, offset_map.json trùng SHA-256 với dist; metadata build mới + metafix trùng dist; metafix dry-run 0 literal;
+  save_convert selftest, uitex check và build --dry-run, PACK_RELEASE (37 file) đều chạy. Chưa chạy từng file .bat (chỉ kiểm tĩnh: mọi tools\ và data\ được nhắc đều tồn tại).
+  Phiên khác: nếu một lệnh cũ thiếu tools\ báo "can't open file", thêm tools\ trước tên script.

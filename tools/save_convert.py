@@ -6,9 +6,9 @@ trong file. Bản mod có chữ dài/ngắn khác bản gốc nên cùng một o
 bản gốc và bằng mod sẽ ra hai đoạn thoại khác nhau. Công cụ này tính lại offset bằng bản đồ build ghi ra
 (dist\\offset_map.json) và, khi đổi sang mod, thay luôn chữ "Details" của ô save (FileTime) bằng đoạn thoại mới.
 
-    python save_convert.py show    <thư mục save>
-    python save_convert.py convert <thư mục save> [--from auto|orig|mod|text|MAP.json] [--to mod|orig|MAP.json] [--apply]
-    python save_convert.py selftest
+    python tools/save_convert.py show    <thư mục save>
+    python tools/save_convert.py convert <thư mục save> [--from auto|orig|mod|text|MAP.json] [--to mod|orig|MAP.json] [--apply]
+    python tools/save_convert.py selftest
 
   convert không có --apply chỉ in kế hoạch (dry-run). Có --apply thì sao lưu cả thư mục save vào save_backups\\<giờ>\\
   rồi mới ghi (file save giữ nguyên độ dài, chỉ đổi 4 byte con trỏ). ĐÓNG giả lập (Ryujinx/Eden/yuzu) trước khi --apply.
@@ -31,12 +31,13 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)
+ROOT = os.path.dirname(HERE)          # project folder: dist\, source\, save_backups\ live here
 import kaiso                                    # noqa: E402
 from serialized import SerializedFile           # noqa: E402
 
-DIST = os.path.join(HERE, 'dist')
+DIST = os.path.join(ROOT, 'dist')
 MOD_RES = os.path.join(DIST, 'romfs', 'Data', 'resources.assets')
-ORIG_RES = os.path.join(HERE, 'source', 'Data', 'resources.assets')
+ORIG_RES = os.path.join(ROOT, 'source', 'Data', 'resources.assets')
 MOD_MAP = os.path.join(DIST, 'offset_map.json')
 SAVE_FILE_RE = re.compile(r'^MoshiPlaySaveData\d+$')
 EMU_PROCS = ('ryujinx', 'eden', 'yuzu', 'suyu', 'citron', 'sudachi')
@@ -437,7 +438,7 @@ def cmd_convert(ctx, args):
     if running and not args.force:
         raise SystemExit('đang chạy: ' + ', '.join(running) + ' -> đóng giả lập rồi chạy lại (hoặc --force).')
     stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
-    bdir = os.path.join(HERE, 'save_backups', stamp, os.path.basename(os.path.normpath(args.path)))
+    bdir = os.path.join(ROOT, 'save_backups', stamp, os.path.basename(os.path.normpath(args.path)))
     shutil.copytree(args.path, bdir)
     print(f'\nđã sao lưu {args.path} -> {bdir}')
     by_file = {}

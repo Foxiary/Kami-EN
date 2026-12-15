@@ -13,19 +13,19 @@ set PYTHONUTF8=1
 if /I "%~1"=="preview" goto :preview
 if exist "source\xci_dump\Data\StreamingAssets\TexAB\texture\ui" if exist "source\xci_dump\Data\sharedassets0.assets.resS" goto :build
 echo [1/3] extracting the UI textures from the XCI ...
-python -I uitex.py extract
+python -I tools\uitex.py extract
 if errorlevel 1 goto :fail
 :build
 echo [2/3] drawing the English into the textures ...
-python -I uitex.py build
+python -I tools\uitex.py build
 if errorlevel 1 goto :fail
 echo [3/3] re-reading the patched files ...
-python -I uitex.py check
+python -I tools\uitex.py check
 if errorlevel 1 goto :fail
 if /I "%~1"=="install" goto :install
 goto :end
 :preview
-python -I uitex.py preview
+python -I tools\uitex.py preview
 goto :end
 :install
 set "MODDATA="

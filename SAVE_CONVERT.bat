@@ -5,4 +5,4 @@ rem   SAVE_CONVERT.bat convert "<thu muc save>" [--from auto^|orig^|mod^|text^|M
 rem Khong co --apply thi chi in ke hoach. Dong gia lap truoc khi --apply.
 chcp 65001 >nul
 cd /d "%~dp0"
-python -X utf8 save_convert.py %*
+python -X utf8 tools\save_convert.py %*

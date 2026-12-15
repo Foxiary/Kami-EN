@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """PACK_RELEASE: pack dist\\romfs into the mod zip for a GitHub release.
 
-    python PACK_RELEASE.py --version 0.1.0-test [--out release]
+    python tools/PACK_RELEASE.py --version 0.1.0-test [--out release]
 
 Writes, into <out> (default: release\\):
     KamiEN-v<version>.zip   KamiEN\\romfs\\Data\\...  +  INSTALL.txt
@@ -29,7 +29,8 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROMFS = os.path.join(HERE, 'dist', 'romfs')
+ROOT = os.path.dirname(HERE)
+ROMFS = os.path.join(ROOT, 'dist', 'romfs')
 MOD_NAME = 'KamiEN'
 
 # dist\romfs path -> path inside the mod's romfs
@@ -107,7 +108,7 @@ def collect():
 
 
 def check_metafix():
-    r = subprocess.run([sys.executable, '-I', '-X', 'utf8', 'metafix.py'], cwd=HERE,
+    r = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(HERE, 'metafix.py')], cwd=ROOT,
                        capture_output=True, text=True, encoding='utf-8')
     m = re.search(r'dry run: (\d+) to write', r.stdout)
     if not m:
@@ -117,7 +118,7 @@ def check_metafix():
 
 
 def check_offset_map():
-    path = os.path.join(HERE, 'dist', 'offset_map.json')
+    path = os.path.join(ROOT, 'dist', 'offset_map.json')
     if not os.path.isfile(path):
         raise SystemExit('dist\\offset_map.json is missing: run BUILD_PATCH')
     with open(path, encoding='utf-8') as f:
@@ -143,7 +144,7 @@ def main():
     check_metafix()
     map_path, build_id = check_offset_map()
 
-    out = os.path.join(HERE, a.out)
+    out = os.path.join(ROOT, a.out)
     os.makedirs(out, exist_ok=True)
     zip_name = f'{MOD_NAME}-v{a.version}.zip'
     zip_path = os.path.join(out, zip_name)

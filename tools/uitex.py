@@ -8,15 +8,15 @@ source/Data). This tool pulls those bundles out of the XCI, exports them as PNG,
 Japanese in the places a sheet lists, draws the English there, and writes patched bundles
 next to the build output.
 
-    python -I uitex.py extract            XCI -> source/xci_dump (only the picture bundles)
-    python -I uitex.py export             bundles -> PNG (source/xci_dump/png/...)
-    python -I uitex.py detect NAME        candidate text lines of one texture (to write boxes)
-    python -I uitex.py preview            sheet -> before/after crops, nothing written to dist
-    python -I uitex.py build              sheet -> dist/romfs/Data/StreamingAssets/TexAB/...
-    python -I uitex.py check              re-parse every patched bundle against the original
-    python -I uitex.py csv-export / csv-import     edit the English column in a spreadsheet
+    python -I tools/uitex.py extract            XCI -> source/xci_dump (only the picture bundles)
+    python -I tools/uitex.py export             bundles -> PNG (source/xci_dump/png/...)
+    python -I tools/uitex.py detect NAME        candidate text lines of one texture (to write boxes)
+    python -I tools/uitex.py preview            sheet -> before/after crops, nothing written to dist
+    python -I tools/uitex.py build              sheet -> dist/romfs/Data/StreamingAssets/TexAB/...
+    python -I tools/uitex.py check              re-parse every patched bundle against the original
+    python -I tools/uitex.py csv-export / csv-import     edit the English column in a spreadsheet
 
-The sheet is ui_images.json (see README, entry BẢN 59). Options come from config.json ->
+The sheet is data/ui_images.json (see README, entry BẢN 59). Options come from config.json ->
 "ui_images" when present; every key has a default.
 
 What a patched bundle changes: ONLY the bytes of the pixel stream (.resS node) at the place
@@ -43,6 +43,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)        # appended, not inserted: stdlib / site-packages always win (python -I)
+ROOT = os.path.dirname(HERE)          # project folder: config.json, data\, dist\, source\ live here
 
 import numpy as np                      # noqa: E402
 from PIL import Image, ImageDraw        # noqa: E402
@@ -56,7 +57,7 @@ DEFAULTS = {
     "xci": "",
     "keys": "",
     "dump_dir": "source/xci_dump",
-    "sheet": "ui_images.json",
+    "sheet": "data/ui_images.json",
     "out_dir": "",                                  # "" -> config.json out_dir (dist/romfs/Data)
     "categories": ["ui"],                           # texture/<category>/ folders to extract
     "backup_dir": "dist_backup_ui_images",
@@ -75,7 +76,7 @@ def utf8_stdout():
 def load_config():
     """config.json is read for out_dir and the optional "ui_images" block. .env is never touched."""
     cfg = {}
-    p = os.path.join(HERE, "config.json")
+    p = os.path.join(ROOT, "config.json")
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as fh:
             cfg = json.load(fh)
@@ -85,7 +86,7 @@ def load_config():
         ui["out_dir"] = cfg.get("out_dir") or "dist/romfs/Data"
 
     def path(v):
-        return v if os.path.isabs(v) else os.path.join(HERE, v)
+        return v if os.path.isabs(v) else os.path.join(ROOT, v)
 
     ui["dump_dir"] = path(ui["dump_dir"])
     ui["sheet"] = path(ui["sheet"])
@@ -293,7 +294,7 @@ def cmd_extract(a, ui):
     xci_path = a.xci or ui["xci"]
     if not xci_path:
         hits = []
-        for d in (HERE, os.path.dirname(HERE)):
+        for d in (ROOT, os.path.dirname(ROOT)):
             if os.path.isdir(d):
                 hits += [os.path.join(d, f) for f in os.listdir(d) if f.lower().endswith(".xci")]
         if len(hits) == 1:

@@ -1,5 +1,5 @@
 """KIỂM TRA / SỬA TÊN: kiểm tra mọi bản dịch có dùng đúng tên tiếng Anh cho tên tiếng Nhật trong bảng.
-Dùng:  python name_check.py --xlsx Translation_EN.xlsx [--kami kami_xưng_hô.csv] [--extra names_extra.csv] [--fix]
+Dùng:  python tools/name_check.py --xlsx Translation_EN.xlsx [--kami kami_xưng_hô.csv] [--extra names_extra.csv] [--fix]
 
 Bảng tên gồm 2 nguồn:
   kami_xưng_hô.csv   bảng gốc (JP, EN, giới tính)
@@ -146,8 +146,8 @@ def check_row(jp, en, table, fix):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--xlsx', default='Translation_EN.xlsx')
-    ap.add_argument('--kami', default='kami_xung_ho.csv')
-    ap.add_argument('--extra', default='names_extra.csv')
+    ap.add_argument('--kami', default='data/kami_xung_ho.csv')
+    ap.add_argument('--extra', default='data/names_extra.csv')
     ap.add_argument('--fix', action='store_true')
     ap.add_argument('--color', action='store_true', default=True)
     ap.add_argument('--no-color', dest='color', action='store_false')

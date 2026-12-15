@@ -1,5 +1,5 @@
 """TÌM CHỮ UI / SYSTEM và ẢNH UI.
-Dùng:  python find_system_text.py --res resources.assets --level0 level0 --meta global-metadata.dat [--out System_texts.xlsx]
+Dùng:  python tools/find_system_text.py --res resources.assets --level0 level0 --meta global-metadata.dat [--out System_texts.xlsx]
 Ra:
   System_texts.xlsx    danh sách chữ tiếng Nhật ngoài kịch bản (cùng layout ID | gốc | bản dịch) để dịch
   IMAGE_UI_report.txt  tên ảnh (.png) mà các layout UI tham chiếu: nút, menu, omikuji, ... (đây là ảnh, không phải chữ)
@@ -105,9 +105,10 @@ def main():
             lines.append(f'  {k}   <- layout: {", ".join(sorted(ui_refs[k])[:4])}')
         lines.append('')
     lines.append('Các ảnh khác được tham chiếu: ' + ', '.join(sorted(k for k in refs if k not in ui_refs)))
-    open('IMAGE_UI_report.txt', 'w', encoding='utf-8').write('\n'.join(lines))
+    os.makedirs('docs', exist_ok=True)
+    open('docs/IMAGE_UI_report.txt', 'w', encoding='utf-8').write('\n'.join(lines))
     print(f'chữ hệ thống: {len(rows)} ({len(game_strings)} trong global-metadata, level0 {len(rows) - len(game_strings)})')
-    print(f'ảnh UI được tham chiếu: {len(ui_refs)} file (xem IMAGE_UI_report.txt)')
+    print(f'ảnh UI được tham chiếu: {len(ui_refs)} file (xem docs/IMAGE_UI_report.txt)')
     print('đã ghi', a.out)
 
 

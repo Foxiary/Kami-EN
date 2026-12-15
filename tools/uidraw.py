@@ -40,7 +40,8 @@ _font_cache = {}
 def find_font_file(name):
     if os.path.isabs(name) and os.path.exists(name):
         return name
-    for d in FONT_DIRS + [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")]:
+    for d in FONT_DIRS + [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"),
+                                  os.path.dirname(os.path.dirname(os.path.abspath(__file__))), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")]:
         p = os.path.join(d, name)
         if os.path.exists(p):
             return p

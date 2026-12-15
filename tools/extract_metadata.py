@@ -1,6 +1,6 @@
 """Trích xuất chuỗi IL2CPP từ global-metadata.dat (bảng string literal, v31).
 Layout đã kiểm chứng: bảng literal tại offset 256, tổng byte 141344 (mỗi mục 8 byte: độ dài uint32, dataIndex int32),
-vùng dữ liệu bắt đầu tại 141600. Dùng: python extract_metadata.py global-metadata.dat out.json"""
+vùng dữ liệu bắt đầu tại 141600. Dùng: python tools/extract_metadata.py global-metadata.dat out.json"""
 import struct, sys, json
 def literals(path):
     b = open(path, 'rb').read()

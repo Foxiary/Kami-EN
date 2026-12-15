@@ -1,5 +1,5 @@
 """DỊCH: điền cột C của Translation_EN.xlsx bằng Groq / Gemini / DeepL, chạy song song theo các slot trong config.
-Dùng:  python translate.py --xlsx Translation_EN.xlsx [--config config.json] [--limit 0] [--mock]
+Dùng:  python tools/translate.py --xlsx Translation_EN.xlsx [--config config.json] [--limit 0] [--mock]
 - Chỉ điền ô trống ở cột C; chạy lại sẽ tiếp tục chỗ còn trống.
 - Thẻ <...>, {n}, %name% được thay bằng token [[n]] trước khi dịch rồi khôi phục sau.
 - Khóa API đặt trong file .env: GROQ_API_KEY, GEMINI_API_KEY, DEEPL_API_KEY.

@@ -1,7 +1,7 @@
 """LIÊN KẾT TỪ ĐIỂN: đọc sheet Dictionary (ID | Từ JP | Giải thích JP) và tạo sheet Dictionary_items
 có cùng layout dịch (ID | Gốc | Bản dịch | Loại | Ngữ cảnh | Ghi chú). Chỉ liên kết khi chuỗi khớp CHÍNH XÁC
 với một mục duy nhất trong bảng string literal của global-metadata.dat. Mục không khớp được ghi vào Ghi chú.
-Dùng: python dict_link.py --meta global-metadata.dat --xlsx Translation_EN.xlsx
+Dùng: python tools/dict_link.py --meta global-metadata.dat --xlsx Translation_EN.xlsx
 Khi thêm từ điển mới: thêm dòng vào sheet Dictionary, chạy lại tool này, rồi chạy TRANSLATE và BUILD.
 """
 import argparse, struct, collections, openpyxl

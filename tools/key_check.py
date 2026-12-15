@@ -1,6 +1,6 @@
 """KEY_CHECK: kiểm tra thẻ và khóa giữa tiếng Nhật (cột B) và bản dịch (cột C).
 Khóa gồm: thẻ <...>, {n}, %name%, %family%. Dòng sai khóa được tô tím ở cột C.
-Dùng:  python key_check.py --xlsx Translation_EN.xlsx [--clear] [--off]
+Dùng:  python tools/key_check.py --xlsx Translation_EN.xlsx [--clear] [--off]
   --clear : xóa bản dịch sai khóa để TRANSLATE dịch lại (chỉ khi config key_check.on_mismatch = clear)
 """
 import argparse, collections, json, os, re

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Read a Switch XCI (game card image) and pull files out of its RomFS - no hactool.
 
-    python -I xcifs.py info   <game.xci>
-    python -I xcifs.py list   <game.xci> [--match GLOB ...] [--tree]
-    python -I xcifs.py romfs  <game.xci> <out dir> --match GLOB [--match GLOB ...] [--verify]
+    python -I tools/xcifs.py info   <game.xci>
+    python -I tools/xcifs.py list   <game.xci> [--match GLOB ...] [--tree]
+    python -I tools/xcifs.py romfs  <game.xci> <out dir> --match GLOB [--match GLOB ...] [--verify]
 
 Pure Python on pycryptodome (no extra packages beyond the ones the Kami tools use):
 

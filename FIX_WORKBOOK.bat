@@ -5,6 +5,6 @@ where python >nul 2>nul || set PY=py -3
 if not exist Translation_EN.xlsx (echo [ERROR] Translation_EN.xlsx missing & pause & exit /b 1)
 set RES=
 if exist "source\Data\resources.assets" set RES=--res "source\Data\resources.assets"
-%PY% fix_workbook.py --xlsx Translation_EN.xlsx %RES%
+%PY% tools\fix_workbook.py --xlsx Translation_EN.xlsx %RES%
 echo Done. Backup: Translation_EN.backup_*.xlsx
 pause

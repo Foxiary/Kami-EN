@@ -1,5 +1,5 @@
 """Kiểm tra độ dài bản dịch so với khung thoại (config.json -> layout).
-Dùng:  python fit_check.py --xlsx Translation_EN.xlsx [--config config.json] [--res source/Data/resources.assets]
+Dùng:  python tools/fit_check.py --xlsx Translation_EN.xlsx [--config config.json] [--res source/Data/resources.assets]
 Mặc định (layout.mode = "em"): đo theo CHIỀU RỘNG CHỮ THẬT của font game (textfit), cùng cách build_patch ngắt dòng:
   thoại 22 em x 3 dòng, độc thoại 26 em x 19 dòng. Dòng cần sang trang mới được tô cam.
 layout.mode = "chars": quay về cách đếm ký tự cũ (dialogue_box, narration_max_lines)."""

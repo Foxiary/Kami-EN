@@ -8,7 +8,7 @@
 4. Tên mục từ điển (Dictionary cột D, Dictionary_items) bỏ dấu chấm cuối do máy dịch thêm vào ("Fate." -> "Fate").
 5. Số thứ tự thừa đầu bản dịch ("3. You have become...") do model dịch để lại ở Metadata_JP, Dict_unlinked, System_texts.
 
-Dùng:  python fix_workbook.py [--xlsx Translation_EN.xlsx] [--dry]
+Dùng:  python tools/fix_workbook.py [--xlsx Translation_EN.xlsx] [--dry]
 """
 import argparse
 import os

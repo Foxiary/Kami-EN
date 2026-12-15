@@ -1,6 +1,6 @@
 """ĐỒNG BỘ TỪ ĐIỂN: lấy bản dịch đã có ở các sheet khác (cùng chữ tiếng Nhật) điền vào sheet Dictionary,
 rồi tạo Dictionary_items (qua dict_link) để build. Chạy bằng DICT_LINK.bat sau khi đã tìm được bản dịch.
-Dùng: python dict_sync.py --xlsx Translation_EN.xlsx --meta global-metadata.dat
+Dùng: python tools/dict_sync.py --xlsx Translation_EN.xlsx --meta global-metadata.dat
 """
 import argparse, os, openpyxl
 import dict_link as DL

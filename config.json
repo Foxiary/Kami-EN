@@ -142,7 +142,7 @@
     "xci": "D:/Downloads/Moshi, Kono Sekai ni Kami-sama ga Iru to Suru Naraba.xci",
     "keys": "",
     "dump_dir": "source/xci_dump",
-    "sheet": "ui_images.json",
+    "sheet": "data/ui_images.json",
     "categories": ["ui"],
     "note": "OPTIONAL step used only by uitex.py / UI_IMAGES.bat (README BẢN 59): text painted INSIDE the UI textures. xci = full game image (needed once, for 'extract'); keys = '' means %APPDATA%\\Ryujinx\\system\\prod.keys; the patched bundles go to out_dir\\StreamingAssets\\TexAB\\texture\\ui. Delete this block and nothing else changes."
   }

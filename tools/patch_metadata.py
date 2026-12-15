@@ -1,7 +1,7 @@
 """GHI BẢN DỊCH VÀO global-metadata.dat (IL2CPP v31, bảng string literal).
 Chỉ ghi khi bản dịch không dài hơn chuỗi gốc (tính theo byte UTF-8) và không đụng vùng của chuỗi khác.
 Chuỗi dài hơn được bỏ qua và báo lại. Luôn tạo file mới, không ghi đè file gốc.
-Dùng: python patch_metadata.py --meta global-metadata.dat --xlsx Translation_EN.xlsx --out global-metadata.dat.new
+Dùng: python tools/patch_metadata.py --meta global-metadata.dat --xlsx Translation_EN.xlsx --out global-metadata.dat.new
 """
 import argparse, json, re, struct, sys, os, collections
 import openpyxl

@@ -8,6 +8,6 @@ if "%~1"=="" (
   echo Usage: PACK_RELEASE.bat ^<version^>   for example 0.1.0-test
   goto :end
 )
-python -I PACK_RELEASE.py --version %1
+python -I tools\PACK_RELEASE.py --version %1
 :end
 pause

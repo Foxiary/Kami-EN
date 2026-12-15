@@ -10,7 +10,7 @@ Khung thoại đo từ chính kịch bản tiếng Nhật (tác giả ngắt dò
                                                                          (kể cả dòng trống giữa các đoạn)
 (99,9% dòng tiếng Nhật không vượt 22,0 / 26,0 em; 99,4% trang độc thoại không quá 19 dòng.)
 
-Dùng:  python textfit.py --res source/Data/resources.assets --text "Praying doesn't change ..."
+Dùng:  python tools/textfit.py --res source/Data/resources.assets --text "Praying doesn't change ..."
 """
 import re
 import struct

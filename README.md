@@ -42,7 +42,7 @@ It copies the whole save folder to `save_backups/` first, changes four bytes per
 3. Run, in this order:
    1. `BUILD_PATCH.bat`: writes the script, `level0` and the metadata to `dist/romfs`, and `dist/offset_map.json`.
    2. `META_FIX.bat apply`: the short labels. Run it after **every** `BUILD_PATCH`, which rebuilds the metadata from scratch.
-   3. `UI_IMAGES.bat` and `python -I omikuji_art.py build`: the image bundles. The first run extracts the images from the game's `.xci` (set it in `config.json`, block `ui_images`) with your own `prod.keys`; no key is printed or stored.
+   3. `UI_IMAGES.bat` and `python -I tools/omikuji_art.py build`: the image bundles. The first run extracts the images from the game's `.xci` (set it in `config.json`, block `ui_images`) with your own `prod.keys`; no key is printed or stored.
    4. `PACK_RELEASE.bat <version>`: the release zip, in `release/`. It refuses to pack a stale build.
 
 The other batch files are for the translation workflow:
@@ -56,13 +56,20 @@ The other batch files are for the translation workflow:
 
 ## Files
 
-| File | Contents |
+Run the batch files from the repository folder; they call the scripts in `tools/`.
+
+| Path | Contents |
 |---|---|
+| `*.bat` | The entry points, one per step (see above) |
 | `Translation_EN.xlsx` | The translation workbook: one sheet per script, plus Dictionary, Choices, Omikuji, Metadata_JP, speaker labels and more |
 | `config.json` | Build targets and options |
-| `ui_images.json` | Boxes and English text for the UI images |
-| `metadata_extra.json` | The short labels written by `META_FIX` |
-| `build_patch.py`, `patch_metadata.py`, `textfit.py` | The script, metadata and line-fitting build |
-| `uitex.py`, `uidraw.py`, `unityfs.py`, `scenetex.py`, `xcifs.py`, `omikuji_art.py` | UI image tools and the `.xci` reader |
-| `save_convert.py` | Save pointer converter |
-| `README.txt` | Working notes in Vietnamese: what each build changed and why |
+| `tools/` | The Python scripts |
+| `tools/build_patch.py`, `patch_metadata.py`, `textfit.py` | The script, metadata and line-fitting build |
+| `tools/uitex.py`, `uidraw.py`, `unityfs.py`, `scenetex.py`, `xcifs.py`, `omikuji_art.py` | UI image tools and the `.xci` reader |
+| `tools/save_convert.py` | Save pointer converter |
+| `tools/PACK_RELEASE.py` | Builds the release zip |
+| `data/ui_images.json` | Boxes and English text for the UI images |
+| `data/metadata_extra.json` | The short labels written by `META_FIX` |
+| `data/kami_xung_ho.csv`, `data/names_extra.csv` | Character names and spellings checked by `NAME` and `FIX_XUNGHO` |
+| `docs/NOTES_vi.txt` | Working notes in Vietnamese: what each build changed and why (the "BẢN n" entries that script comments refer to as README) |
+| `docs/IMAGE_UI_report.txt` | The UI image names that the game's layouts refer to |

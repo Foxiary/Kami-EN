@@ -1,5 +1,5 @@
 """FIX_XUNGHO: kiểm tra tên và đại từ he/she theo bảng xưng hô kami_xưng_hô.csv (không dùng bảng của game khác).
-Dùng:  python fix_xungho.py --xlsx Translation_EN.xlsx --kami "kami_xưng_hô.csv" [--dry-run]
+Dùng:  python tools/fix_xungho.py --xlsx Translation_EN.xlsx --kami "kami_xưng_hô.csv" [--dry-run]
 - Tên: nếu tiếng Nhật có tên nhân vật trong bảng mà bản dịch không có họ/tên tiếng Anh tương ứng -> ghi KIỂM TRA TÊN.
 - Đại từ: 彼女 trong nguồn mà bản dịch chỉ có he/him/his (hoặc ngược lại) và chỉ có một loại -> tự đổi.
   Có cả he lẫn she, hoặc đại từ không khớp với nguồn -> ghi KIỂM TRA ĐẠI TỪ, không tự sửa.
@@ -71,7 +71,7 @@ def fix_pronouns(jp, en):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--xlsx', default='Translation_EN.xlsx')
-    ap.add_argument('--kami', default='kami_xưng_hô.csv')
+    ap.add_argument('--kami', default='data/kami_xung_ho.csv')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--off', action='store_true')
     a = ap.parse_args()

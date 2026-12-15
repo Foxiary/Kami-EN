@@ -6,12 +6,12 @@
     sp_omikuji_03   sprite sheet: 8 rank words (大吉 中吉 末吉 吉 凶 大凶),
                     the frame "第 番" and the digits 〇一二…九  -> "No." + 0..9, rank words in English
 
-    python -I omikuji_art.py preview     before/after pictures in logs\\omikuji_preview (writes no game file)
-    python -I omikuji_art.py build       writes the 3 bundles into dist\\romfs\\Data\\StreamingAssets\\TexAB\\texture\\ui
+    python -I tools/omikuji_art.py preview     before/after pictures in logs\\omikuji_preview (writes no game file)
+    python -I tools/omikuji_art.py build       writes the 3 bundles into dist\\romfs\\Data\\StreamingAssets\\TexAB\\texture\\ui
                                          (existing files are copied to dist_backup_ui_images_<time> first), then re-reads them
 
 Only pixel bytes change (same size/format, same bundle layout), like uitex.py. Boxes were measured on the
-PNG export of the original bundles (python -I uitex.py export). In-game rendering is NOT verified here.
+PNG export of the original bundles (python -I tools/uitex.py export). In-game rendering is NOT verified here.
 """
 import datetime
 import os
