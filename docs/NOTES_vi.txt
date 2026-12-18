@@ -330,3 +330,48 @@ BẢN 62 (tiếp) - SẮP LẠI THƯ MỤC (16/12/2026):
   Kiểm: build_patch từ tools\ ra resources.assets, level0, offset_map.json trùng SHA-256 với dist; metadata build mới + metafix trùng dist; metafix dry-run 0 literal;
   save_convert selftest, uitex check và build --dry-run, PACK_RELEASE (37 file) đều chạy. Chưa chạy từng file .bat (chỉ kiểm tĩnh: mọi tools\ và data\ được nhắc đều tồn tại).
   Phiên khác: nếu một lệnh cũ thiếu tools\ báo "can't open file", thêm tools\ trước tên script.
+
+BẢN 63 - TRUYỆN BẢN "*.kaiso" (CHƠI LẠI CHƯƠNG) VÀ NỐT CHUỖI METADATA (18/12/2026):
+  Yêu cầu: "dịch nốt những đoạn còn tiếng Nhật" -> "ý tôi là thoại trong game và các story".
+  Nguyên nhân thoại/story còn tiếng Nhật: resources.assets có 74 cặp kịch bản "moshikami_x_xx" và "moshikami_x_xx.kaiso". Bản .kaiso là cùng truyện nhưng dùng khi
+  chơi lại từng chương: cuối file thay <jump file="..."> bằng <scenarioend>//<jump ...>, vài <asksave> bị chú thích (105 dòng khác nhau trong 71 cặp; 3 cặp lệch 1 dòng).
+  game có cả moshikami_x_xx_alr lẫn moshikami_x_xx.kaiso_alr và metadata có bảng tên "moshikami_x_xx / moshikami_x_xx.kaiso / moshikami_x_xx.png". BUILD_PATCH cũ dùng
+  --variant plain nên 74 bản .kaiso còn nguyên tiếng Nhật (45.135 đơn vị thoại) - chỗ này TRƯỚC ĐÓ ghi nhầm là "cố ý không dịch".
+  Sửa: build_patch.py ghép từng đơn vị thoại của X.kaiso với đơn vị cùng người nói + cùng chữ gốc của X (difflib, theo thứ tự) rồi dùng bản dịch trong sheet (ID vẫn là X|dòng,
+  sheet KHÔNG đổi). Ghép được 45.135/45.135. BUILD_PATCH.bat và config.json (scenario_variant) nay là "both". Từ điển <tips> chỉ học từ bản thường nên bản plain không đổi.
+  Kiểm: 2.858 asset trùng SHA-256 với bản build trước, 74 asset khác và đều tên *.kaiso; bản thường nguyên byte; chỉ còn tiếng Nhật trong <if condition=...>, lệnh và chú thích //.
+  Offset save: 113/113 kịch bản thường có bản đồ offset GIỐNG HỆT bản cũ (0abe18a7f9dc) nên save đã đổi vẫn đúng; mã build mới 48900b534590 (dist\offset_maps\ giữ cả hai);
+  offset_map.json có thêm 74 mục *.kaiso (187 kịch bản). save_convert selftest: 187 kịch bản, 101.147 đoạn khớp.
+  Chuỗi metadata: sheet Metadata_JP/Dict_unlinked còn 18 mô tả chưa có bản dịch (cột trống) -> đã dịch 16 đoạn (45 ô, backup Translation_EN.backup_20261218_184943.xlsx);
+  config metadata_relocate "dict" -> "all": 110 chuỗi từng bị bỏ vì dài hơn chỗ gốc (89 desc, 21 ui) nay được ghi (đẩy ra cuối file): 765 chuỗi, 0 bị bỏ. Cơ chế đẩy ra cuối file
+  giống với từ điển (đã dùng), nhưng loại ui/desc/omikuji CHƯA thử trong game. Nếu game không mở: đặt metadata_relocate = "dict" (hoặc "off") rồi build lại + META_FIX apply.
+  Phần lớn chuỗi desc/chương ("★どこにも行かないで", 天下五剣...) là dữ liệu của game cùng engine, không nằm trong màn hình nào của bản này; ~3.270 literal còn chữ Nhật là tên file/mã/thông báo lỗi/font.
+  Ảnh còn chữ Nhật đã khảo sát: caution (cảnh báo bản quyền, game có tham chiếu UI/UI/caution.png), adv_00_other2 (tên nhóm chat "修旅実行委員"), sp_dictionary_01 (tab あ か さ…),
+  status_02_01/02 (katakana nhỏ dưới tên), keyhelp (kiểu Vita, không thấy tham chiếu), adv_08 (logo tiêu đề). Chưa vẽ lại (không được yêu cầu).
+  Chưa kiểm trong game: bản .kaiso (chơi lại chương từ Memory/Flowchart) và các chuỗi metadata đẩy ra cuối file. Đã cài vào Ryujinx 18/12 19:00 (37 file trùng SHA-256); bản mới hơn: xem BẢN 64.
+
+BẢN 64 - TIÊU ĐỀ FLOWCHART, MÔ TẢ 2 DÒNG VÀ TAB KANA CỦA TỪ ĐIỂN (18/12/2026):
+  Người dùng: "một số dictionary còn tiếng Nhật" (10 ảnh: giải thích Crow Coke, Cream croquette, 九鬼家のこと... còn tiếng Nhật; Flowchart: tiêu đề 夢の続き / すれ違い,
+  mô tả node 1 còn tiếng Nhật, mô tả node 2 tiếng Anh nhưng 5 dòng đè lên hàng nút). Các ảnh chụp TRƯỚC khi cài bản 63 (file ảnh 19:01, cài 19:00:10): 7 giải thích từ điển và
+  mô tả node 1 từng bị bỏ vì dài hơn chỗ gốc (metadata_relocate = dict) - bản 63 đã ghi chúng. Phần thật sự còn thiếu:
+  1) Tiêu đề chương Flowchart (chuỗi ngắn, không dấu câu cuối) bị ui_candidate chặn. Thêm 76 tiêu đề/nhãn mở khoá vào data/metadata_extra.json (META_FIX): đã kiểm không phải
+     định danh script (không có trong script_identifiers, không là giá trị thuộc tính/cả dòng trong script). KHÔNG ghi các chuỗi giống khoá (tên nhân vật, 線, 好感度, イベグラ,
+     エフェクト, 前章..., tên nền/địa điểm, lựa chọn). Bản dịch viết lại (bỏ dấu chấm cuối, tên theo thoại: Kyou, Shuri, Oni). Nếu một màn hình trống/lạ sau thay đổi này: xoá mục đó và chạy lại META_FIX.
+  2) Mô tả 2 dòng (đúng một <br>, mỗi dòng <= 22 ký tự): patch_metadata.patch_v2 ngắt ở 19 em (FLOW_DESC_EM; đo trên ảnh: chữ 36,9 px/em, vùng chữ Flowchart >= 725 px, panel từ điển ~680 px),
+     tối đa 3 dòng (FLOW_DESC_LINES; dòng thứ 4 đè lên hàng nút). Dài hơn thì ghi vào logs/metadata_overflow.txt để rút gọn bản dịch. Sheet Dict_unlinked trộn mô tả Flowchart với giải thích
+     từ điển (đều gán 'dict_def', và Dict_unlinked ĐÈ Metadata_JP khi trùng chỉ số) nên PHẢI sửa bản dịch ở cả hai sheet. Đã rút gọn 8 mô tả (14550, 15135, 15181, 15993, 16023, 16085, 16566, 16658) + 14841.
+  3) Tab kana của từ điển (sp_dictionary_01: あかさたなはまやわ) vẽ lại thành A Ka Sa Ta Na Ha Ma Ya Wa (georgiab 31 px; xem BẢN 65 — sau đó đổi thành I–IX, chữ #3f4648, viền #e5e5e6 3 px, nền trong suốt): data/ui_images.json.
+  Kiểm: resources.assets và level0 KHÔNG đổi (sha256 0b9889984eb1ecd5 / e4104f43d597754f; mã build 48900b534590) nên offset save vẫn đúng; metadata 846 literal đổi (765 + 83 META_FIX, 2 trùng),
+  header và các dòng bảng còn lại nguyên, không literal nào còn tiếng Nhật; metafix dry-run 0; uitex check 32/35 bundle OK. Chuỗi Nhật còn lại có bản dịch trong sheet đều là thông báo lỗi nội bộ "<tag>：...".
+  Cài vào Ryujinx (đã đóng): global-metadata.dat + bundle sp_dictionary_01 mới; 38 file trùng SHA-256 với dist. Backup metadata cũ: C:\Users\ADMIN\kami_dist_backups\dist_backup_installed_20261218_191820.
+  Ổ D: ĐẦY (còn ~120 MB): build đầu tiên báo "No space left on device" khi ghi metadata. Đã chuyển 8 thư mục dist_backup_* cũ sang C:\Users\ADMIN\kami_dist_backups\ (so khớp từng file trước khi xoá bản trên D:).
+  Chưa kiểm trong game: tiêu đề Flowchart, mô tả 3 dòng, tab A/Ka/Sa. Chưa làm: ảnh caution, adv_00_other2, status_02.
+
+BẢN 65 - TAB TỪ ĐIỂN ĐỔI THÀNH SỐ LA MÃ I–IX (18/12/2026):
+  Theo yêu cầu, 9 tab あ か さ た な は ま や わ của sp_dictionary_01 nay là I II III IV V VI VII VIII IX (đúng thứ tự tab). Cùng kiểu chữ georgiab, #3f4648, viền #e5e5e6 3 px,
+  nhưng cỡ 28 px (31 px làm "VIII" tràn ô 64 px). Chỉ sửa data/ui_images.json (mục kana.*), rồi uitex build/check + omikuji_art build (35 bundle OK).
+  Chỉ bundle sp_dictionary_01 đổi; resources.assets, level0, metadata giữ nguyên nên save vẫn đúng. Đã cài vào mod Ryujinx (38 file khớp SHA-256 với dist),
+  bản cũ lưu ở C:\Users\ADMIN\kami_dist_backups\dist_backup_installed_<giờ>. Chưa kiểm trong game.
+  Release v0.1.1-test (19/12/2026): PACK_RELEASE.bat 0.1.1-test -> KamiEN-v0.1.1-test.zip (38 file, 42.750.022 B, sha256 8673fc9a...) + SHA256SUMS + offset_map.json (mã build 48900b534590, 187 kịch bản);
+  offset 113 kịch bản thường giống hệt v0.1.0-test (save của v0.1.0 vẫn đúng), save_convert selftest khớp. Ổ D: còn ~180 MB nên chuyển thêm 4 dist_backup_* sang C:\Users\ADMIN\kami_dist_backups\;
+  zip và SHA256SUMS của v0.1.0-test cũng được sao sang C:\Users\ADMIN\kami_dist_backups\release_v0.1.0-test (PACK_RELEASE ghi đè SHA256SUMS).

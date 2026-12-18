@@ -246,6 +246,19 @@ RELOC_KINDS = {'off': set(), 'dict': {'dict_term', 'dict_def'}, 'all': {'dict_te
 # Dòng tiếng Nhật dài nhất của 69 mục omikuji là 22-23 em. Ngắt theo bề rộng khung, KHÔNG theo dòng ngắn nhất của từng mục.
 OMIKUJI_EM = 22.0
 OMIKUJI_LINES = 3
+# Mô tả 2 dòng (node Flowchart "Heaven's Memo", và vài mục từ điển ngắn). Đo trên ảnh chụp game, chữ 36,9 px/em:
+#  - Flowchart: chữ chạy được ít nhất 725 px (19,6 em), vạch chia nằm dưới dòng thứ 3, dòng thứ 4 đè lên hàng nút của sơ đồ.
+#  - Từ điển: panel chữ rộng ~680 px (18,4 em) nhưng cao 8 dòng.
+# Một cỡ chung 19 em vừa cả hai chiều ngang. Sheet Dict_unlinked trộn lẫn hai loại này (đều gán 'dict_def') nên không
+# phân loại theo `kind` được; bản dịch dài quá 3 dòng chỉ được GHI VÀO LOG để rút gọn tay (từ điển thì dài hơn cũng được).
+FLOW_DESC_EM = 19.0
+FLOW_DESC_LINES = 3
+
+
+def is_flow_desc(jp):
+    """Bản gốc đúng 2 dòng (một <br>), mỗi dòng không quá 22 ký tự."""
+    parts = jp.strip('\n\u3000 ').split('<br>')
+    return len(parts) == 2 and all(p.strip() for p in parts) and max(len(p.strip()) for p in parts) <= 22
 
 
 def script_identifiers(res_path):
@@ -463,6 +476,7 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
     want = collect(xlsx, ident, use_ui, cfg.get('metadata_ui_extra') or None)
     omi = omikuji_indices(xlsx)
     overflow = []                                             # omikuji dịch ra nhiều hơn 3 dòng: chữ tràn khỏi khung
+    flow_over = []                                            # mô tả Flowchart cần hơn 3 dòng
     tail = bytearray()
     base_len = len(b)
     st = collections.Counter(); by_kind = collections.Counter()
@@ -476,13 +490,19 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
         if clean(orig) != src:
             rejected.append((idx, kind, 'nội dung gốc không khớp (file khác hoặc chuỗi đã bị đổi)')); continue
         is_omi = idx in omi
-        text, err = render(orig, new, kind, fm, strip_br, OMIKUJI_EM if is_omi and fm is not None else None)
+        is_flow = kind != 'dict_term' and not is_omi and fm is not None and is_flow_desc(orig)
+        cap = OMIKUJI_EM if is_omi and fm is not None else (FLOW_DESC_EM if is_flow else None)
+        text, err = render(orig, new, kind, fm, strip_br, cap)
         if err:
             rejected.append((idx, kind, err)); continue
         if is_omi:
             n_lines = len([l for l in re.split(r'<br>|\r?\n', text) if l.strip()])
             if n_lines > OMIKUJI_LINES:
                 overflow.append((idx, n_lines, text))
+        if is_flow:
+            n_lines = len([l for l in re.split(r'<br>|\r?\n', text) if l.strip()])
+            if n_lines > FLOW_DESC_LINES:
+                flow_over.append((idx, n_lines, text))
         nb = text.encode('utf-8')
         if len(nb) <= L and idx not in shared:
             b[DATA_OFF + di: DATA_OFF + di + len(nb)] = nb
@@ -510,6 +530,7 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
         f.write(f'bỏ qua vì dài hơn chỗ gốc: {len(skipped_long)}  (xem metadata_skipped_long.txt)\n')
         f.write(f'bị loại (lỗi thẻ / lệch nội dung): {len(rejected)}\n')
         f.write(f'omikuji dài quá {OMIKUJI_LINES} dòng ở {OMIKUJI_EM:g} em (chữ tràn khỏi khung): {len(overflow)}  (xem metadata_overflow.txt)\n')
+        f.write(f'mô tả Flowchart dài quá {FLOW_DESC_LINES} dòng ở {FLOW_DESC_EM:g} em (đè lên hàng nút): {len(flow_over)}  (xem metadata_overflow.txt)\n')
         f.write(f'metadata_relocate = {mode}, metadata_ui = {use_ui}\n')
         f.write('kiểm tra file ghi: ' + ('OK' if not errs else f'{len(errs)} LỖI') + '\n\n')
         for e in errs: f.write('KIỂM TRA: ' + e + '\n')
@@ -518,6 +539,10 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
         f.write(f'Omikuji mà bản dịch cần hơn {OMIKUJI_LINES} dòng dù đã ngắt tối ưu ở {OMIKUJI_EM:g} em: hộp chỉ chứa {OMIKUJI_LINES} dòng,\n'
                 'dòng thừa sẽ đè lên viền khung. Cách xử lý: rút gọn bản dịch trong sheet Dict_unlinked (hoặc Omikuji).\n\n')
         for idx, n_lines, text in overflow:
+            f.write(f'{idx}\t{n_lines} dòng\t{text!r}\n')
+        f.write(f'\nMô tả node Flowchart cần hơn {FLOW_DESC_LINES} dòng ở {FLOW_DESC_EM:g} em (khung chỉ chứa {FLOW_DESC_LINES} dòng, dòng thừa đè lên hàng nút).\n'
+                'Cách xử lý: rút gọn bản dịch trong sheet Metadata_JP (cột D).\n\n')
+        for idx, n_lines, text in flow_over:
             f.write(f'{idx}\t{n_lines} dòng\t{text!r}\n')
     with open(os.path.join(log_dir, 'metadata_skipped_long.txt'), 'w', encoding='utf-8') as f:
         f.write('Chuỗi dịch DÀI HƠN chỗ gốc nên chưa được ghi (giữ tiếng Nhật).\n'
@@ -530,7 +555,7 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
         for idx, kind, orig, text in shown:
             f.write(f'{idx}\t{kind}\t{orig!r}\t->\t{text!r}\n')
     return {'ok': len(written), 'inplace': st['inplace'], 'moved': st['moved'], 'long': len(skipped_long),
-            'rejected': len(rejected), 'overflow': len(overflow), 'errors': errs, 'by_kind': dict(by_kind), 'mode': mode, 'ui': use_ui}
+            'rejected': len(rejected), 'overflow': len(overflow), 'flow_overflow': len(flow_over), 'errors': errs, 'by_kind': dict(by_kind), 'mode': mode, 'ui': use_ui}
 
 
 if __name__ == '__main__':

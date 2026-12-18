@@ -65,6 +65,17 @@
    {"id": "footer.4", "box": [680, 1046, 173, 34], "jp": "戻る", "en": "Back", "max_size": 27, "thr": 14, "grow": 3},
    {"id": "guide", "box": [964, 40, 777, 29], "jp": "登録された単語を選択すると、右側に解説が表示されます。", "en": "Select a registered word to show its explanation on the right.", "align": "right", "max_size": 25, "font": "gothic_bold", "pad": 1}
   ],
+  "sp_dictionary_01": [
+   {"id": "kana.a", "box": [50, 75, 64, 44], "erase": [65, 70, 50, 54], "bg": "fill:#ffffff00", "jp": "あ", "en": "I", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.ka", "box": [119, 75, 64, 44], "erase": [118, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "か", "en": "II", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.sa", "box": [185, 75, 64, 44], "erase": [184, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "さ", "en": "III", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.ta", "box": [254, 75, 64, 44], "erase": [253, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "た", "en": "IV", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.na", "box": [322, 75, 64, 44], "erase": [321, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "な", "en": "V", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.ha", "box": [392, 75, 64, 44], "erase": [391, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "は", "en": "VI", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.ma", "box": [458, 75, 64, 44], "erase": [457, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "ま", "en": "VII", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.ya", "box": [528, 75, 64, 44], "erase": [527, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "や", "en": "VIII", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28},
+   {"id": "kana.wa", "box": [598, 75, 64, 44], "erase": [597, 70, 66, 54], "bg": "fill:#ffffff00", "jp": "わ", "en": "IX", "font": "georgiab.ttf", "align": "center", "valign": "cap", "color": "#3f4648", "outline": [3, "#e5e5e6"], "size": 28}
+  ],
   "sp_gallery_00": [
    {"id": "footer.1", "box": [70, 1046, 92, 34], "jp": "選択", "en": "Select", "max_size": 27, "thr": 14, "grow": 3},
    {"id": "footer.2", "box": [223, 1046, 92, 34], "jp": "決定", "en": "Confirm", "max_size": 27, "thr": 14, "grow": 3},

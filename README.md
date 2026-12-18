@@ -10,19 +10,19 @@ Download `KamiEN-v….zip` from [Releases](https://github.com/Foxiary/Kami-EN/re
 
 ## What the patch changes
 
-- **Story:** the dialogue and monologue of all 113 scripts. Lines are wrapped to the real width of the game's font, not to a character count, and a long monologue keeps the original click-to-continue pages.
+- **Story:** the dialogue and monologue of all 113 scripts, and of the 74 replay copies of the chapters (`moshikami_x_xx.kaiso`, the ones the game loads when a chapter is played again). Lines are wrapped to the real width of the game's font, not to a character count, and a long monologue keeps the original click-to-continue pages.
 - **Speaker names:** including the NPC names that carry the player's name (`%name%の母`, …). The protagonist's name in the script is Haruka Kurumi.
 - **Choices:** the labels on the choice buttons.
 - **Dictionary:** the terms and their explanations, with the highlighted words linked to them.
 - **Omikuji:** the fortune text, and the artwork (title, syllables, ranks, "No.", digits).
-- **Strings in `global-metadata.dat`:** menu, dialog and message text, about 650 strings, and a few short labels (Load, Save, System data …).
+- **Strings in `global-metadata.dat`:** menu, dialog and message text, about 765 strings (the dictionary and the long descriptions are moved to the end of the file), a few short labels (Load, Save, System data …) and about 75 chapter titles of the Flowchart. Two-line descriptions (Flowchart nodes, short dictionary entries) are wrapped at 19 em and must fit in 3 lines (`logs/metadata_overflow.txt` lists any that do not).
 - **Images:** text painted into the UI textures, in 33 image bundles: title, menus, option, backlog, name entry, gallery, memory, status, dictionary, the character-profile labels, the footer buttons, and the Load/Save footer strip in `sharedassets0`.
 
 ## State
 
 - **Tested only in Ryujinx 1.4.0 on Windows.** Not tried on a real Switch.
-- **Not yet checked in game:** the omikuji artwork, the choice-screen heading, the character-profile labels, the Save/Load name labels, and converted saves.
-- **Still Japanese:** the heading of the `adv_08` screen, the `keyhelp` and `caution` images, the answers on the character-profile screen, about 110 dictionary explanations that are too long for their slot, and some short labels that could not be proven to be display text.
+- **Not yet checked in game:** the replay copies of the chapters, the moved metadata strings (if the game does not start, set `metadata_relocate` to `dict` or `off` in `config.json` and rebuild), the omikuji artwork, the Flowchart titles and the numbered tabs of the dictionary (I – IX), the choice-screen heading, the character-profile labels, the Save/Load name labels, and converted saves.
+- **Still Japanese:** the heading of the `adv_08` screen, the `keyhelp` and `caution` images, the answers on the character-profile screen, the group-chat name (image), and some short labels that could not be proven to be display text (a Flowchart title that is still Japanese in game can be added to `data/metadata_extra.json`).
 - **Spelling not yet unified:** Kyo / Kyou, Shuri / Syuri, and Nanashina / Nanaka High School.
 
 ## Old saves

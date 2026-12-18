@@ -2,7 +2,7 @@
 vào thư mục out.  Dùng:
   python tools/build_patch.py --res resources.assets --level0 level0 --xlsx Translation_EN.xlsx --out dist/romfs/Data
 Dòng nào lỗi thẻ thì giữ tiếng Nhật và ghi vào logs/build_errors.txt."""
-import argparse, collections, os, re
+import argparse, collections, difflib, os, re
 import openpyxl
 from serialized import SerializedFile
 import kaiso
@@ -251,12 +251,29 @@ def patch_scripts(res, tr, errors, variant='both', marker_tag=''):
     # khi ghi lại PHẢI trả nó về, nếu không mọi offset trong file mod lệch 1 ký tự so với bản gốc (xem README BẢN 60)
     heads = {n: d.decode('utf-16')[:1] for n, (p, d) in by_name.items()}
     units_by_script, first_of = kaiso.group_units(sorted(texts.items()))
+    # Bản "X.kaiso" là cùng truyện với "X" (dùng khi chơi lại từng chương: cuối file thay <jump> bằng <scenarioend>, <asksave> bị
+    # chú thích) nên bản dịch trong sheet (ID dạng X|dòng) dùng chung. Ghép từng đơn vị thoại của X.kaiso với đơn vị cùng người nói
+    # + cùng chữ gốc của X (theo thứ tự, kể cả khi hai bản lệch nhau vài dòng).
+    ALIAS = {}
+    for fn in sorted(units_by_script):
+        if not fn.endswith('.kaiso') or fn[:-len('.kaiso')] not in units_by_script:
+            continue
+        pu, ku = units_by_script[fn[:-len('.kaiso')]], units_by_script[fn]
+        sm = difflib.SequenceMatcher(None, [(u['speaker'], jp_src_of(u)) for u in pu],
+                                     [(u['speaker'], jp_src_of(u)) for u in ku], autojunk=False)
+        n_match = 0
+        for a, b, n in sm.get_matching_blocks():
+            for k in range(n):
+                ALIAS[f'{fn}|{ku[b + k]["line"]}'] = f'{fn[:-len(".kaiso")]}|{pu[a + k]["line"]}'
+            n_match += n
+        STATS['kaiso_units'] += len(ku)
+        STATS['kaiso_unmatched'] += len(ku) - n_match
     spk_map = {k.split('|', 1)[1]: v for k, v in tr.items() if k.startswith(('Speaker|', 'Character|')) and v}
     # lựa chọn <case value="..." block="..."> (sheet Choices, ID = Choice|<gốc>): chữ hiện ở màn chọn nằm trong thuộc tính value
     choice_map = {k[len('Choice|'):]: v for k, v in tr.items() if k.startswith('Choice|') and v}
     # cách viết bản dịch của từng mục từ điển: từ những dòng thẻ còn nguyên + sheet Dictionary
     pairs = [(jp_src_of(u), tr.get(first_of[f'{fn}|{u["line"]}']))
-             for fn in units_by_script for u in units_by_script[fn] if '<tips' in jp_src_of(u)]
+             for fn in units_by_script if not fn.endswith('.kaiso') for u in units_by_script[fn] if '<tips' in jp_src_of(u)]
     TERMS.clear()
     TERMS.update(tipsfix.collect_terms(pairs, DICT_TERMS))
 
@@ -277,7 +294,8 @@ def patch_scripts(res, tr, errors, variant='both', marker_tag=''):
         repl = {}
         for u in units_by_script[fname]:
             uid = f'{fname}|{u["line"]}'
-            new = tr.get(first_of[uid])          # trùng hoàn toàn -> dùng bản dịch của dòng đại diện
+            key = ALIAS.get(uid, uid)            # X.kaiso|dòng -> X|dòng (xem ALIAS ở trên)
+            new = tr.get(first_of.get(key, key))  # trùng hoàn toàn -> dùng bản dịch của dòng đại diện
             if not new:
                 continue
             jp = '\n'.join(u['lines'])
@@ -389,6 +407,9 @@ def patch_scripts(res, tr, errors, variant='both', marker_tag=''):
               f'sửa một phần {STATS["tips_partial"]}, bỏ thẻ {STATS["tips_none"]}; '
               f'thu hẹp vì quá dài {STATS["tips_narrowed"]}, bỏ thẻ vì quá dài {STATS["tips_dropped_long"]}')
     print(f'kịch bản: đã dịch {changed} đoạn thoại; lựa chọn (value của <case>): {STATS["choices"]} dòng')
+    if STATS['kaiso_units']:
+        print(f'  bản chơi lại từng chương (*.kaiso): {STATS["kaiso_units"]} đơn vị thoại, ghép được với bản thường '
+              f'{STATS["kaiso_units"] - STATS["kaiso_unmatched"]}, không ghép được {STATS["kaiso_unmatched"]} (giữ tiếng Nhật)')
     return s, replacements
 
 
