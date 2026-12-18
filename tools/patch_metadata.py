@@ -253,12 +253,42 @@ OMIKUJI_LINES = 3
 # phân loại theo `kind` được; bản dịch dài quá 3 dòng chỉ được GHI VÀO LOG để rút gọn tay (từ điển thì dài hơn cũng được).
 FLOW_DESC_EM = 19.0
 FLOW_DESC_LINES = 3
+# Chữ trong khung giải thích của TỪ ĐIỂN to hơn ở Flowchart (đo từ ảnh game: dòng 17,2 em của font game dài ~718 px = ~41,7 px/em, còn
+# Flowchart ~38,3 px/em) và chỉ chứa ~16-17 em; dòng tiếng Nhật dài nhất của mục chính là bề rộng tác giả đã canh cho khung đó.
+# Nên mỗi mục dùng bề rộng dòng tiếng Nhật dài nhất của chính nó làm giới hạn, kẹp trong [FLOW_DESC_MIN_EM, FLOW_DESC_EM].
+FLOW_DESC_MIN_EM = 16.0
+
+
+def jp_max_em(jp, fm):
+    """Dòng tiếng Nhật rộng nhất của chuỗi, tính bằng em."""
+    import textfit
+    lines = [l for l in re.split(r'<br>|\r?\n', jp.strip('\n\u3000 ')) if l.strip()]
+    return max((fm.em(textfit.visible(l)) for l in lines), default=0.0)
+
+
+def flow_cap(jp, fm):
+    return min(FLOW_DESC_EM, max(FLOW_DESC_MIN_EM, jp_max_em(jp, fm)))
 
 
 def is_flow_desc(jp):
     """Bản gốc đúng 2 dòng (một <br>), mỗi dòng không quá 22 ký tự."""
     parts = jp.strip('\n\u3000 ').split('<br>')
     return len(parts) == 2 and all(p.strip() for p in parts) and max(len(p.strip()) for p in parts) <= 22
+
+
+# Câu một dòng (bản gốc không có <br>) mà bản dịch dài hơn khung: game KHÔNG tự xuống dòng (ví dụ lời giải thích "Silverfish"
+# của từ điển chạy ra khỏi mép phải màn hình), nên ngắt bằng <br> ở bề rộng của chính dòng tiếng Nhật (tối thiểu SINGLE_LINE_MIN_EM).
+# Chỉ áp cho câu hiển thị ngắn (bản gốc <= 20 em); thông báo lỗi nội bộ dạng "Tên：..." không đụng tới.
+SINGLE_LINE_MIN_EM = 15.0
+SINGLE_LINE_JP_MAX_EM = 20.0
+
+
+def is_single_line_msg(jp, fm):
+    core = jp.strip('\n\u3000 ')
+    if not core or '<br>' in core or re.search(r'\r?\n', core) or '：' in core or TAG.search(core):
+        return False
+    import textfit
+    return fm.em(textfit.visible(core)) <= SINGLE_LINE_JP_MAX_EM
 
 
 def script_identifiers(res_path):
@@ -364,12 +394,17 @@ def is_omikuji_text(jp):
     return len(lines) == 3 and not NOT_OMIKUJI.search(jp)
 
 
-def reflow(jp_core, en, fm, strip_br=False, cap_em=None):
+def reflow(jp_core, en, fm, strip_br=False, cap_em=None, single_cap=None):
     """Ngắt lại bản dịch theo độ rộng chữ thật. Bề rộng tối đa = dòng rộng nhất của bản gốc (đơn vị em),
     hoặc `cap_em` nếu biết bề rộng khung thật. Bản gốc không có <br>/xuống dòng giữa câu thì chỉ gộp khoảng trắng."""
     sep = '<br>' if '<br>' in jp_core else ('\n' if re.search(r'\r?\n', jp_core) else None)
     flat = TIDY.sub(r'\1', SEP_RUN.sub(' ', en.strip()))
     if sep is None:
+        if single_cap and fm is not None and not strip_br and not [t for t in TAG.findall(en) if t != '<br>']:
+            import textfit
+            lines = textfit.wrap(flat, single_cap, fm)
+            if len(lines) > 1:
+                return '<br>'.join(lines)
         return flat
     if strip_br:
         return flat
@@ -393,7 +428,7 @@ def reflow(jp_core, en, fm, strip_br=False, cap_em=None):
 from textrules import strip_numbering                      # bỏ số thứ tự thừa do model dịch để lại
 
 
-def render(src, new, kind, fm=None, strip_br=False, cap_em=None):
+def render(src, new, kind, fm=None, strip_br=False, cap_em=None, single_cap=None):
     """Bản dịch -> chuỗi sẽ ghi. Trả (text, lỗi). Lỗi = chuỗi mô tả, text = None."""
     from textrules import restore_ph, has_ph
     new = strip_numbering(new, src)
@@ -412,7 +447,7 @@ def render(src, new, kind, fm=None, strip_br=False, cap_em=None):
         if body.endswith('.') and not body.endswith('..') and body.count('.') == 1:
             body = body[:-1]
         return body, None
-    body = reflow(core_src, body, fm, strip_br, cap_em)
+    body = reflow(core_src, body, fm, strip_br, cap_em, single_cap)
     return lead + body + trail, None
 
 
@@ -477,6 +512,7 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
     omi = omikuji_indices(xlsx)
     overflow = []                                             # omikuji dịch ra nhiều hơn 3 dòng: chữ tràn khỏi khung
     flow_over = []                                            # mô tả Flowchart cần hơn 3 dòng
+    single_wrapped = []                                       # câu một dòng được ngắt thêm <br>
     tail = bytearray()
     base_len = len(b)
     st = collections.Counter(); by_kind = collections.Counter()
@@ -491,8 +527,12 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
             rejected.append((idx, kind, 'nội dung gốc không khớp (file khác hoặc chuỗi đã bị đổi)')); continue
         is_omi = idx in omi
         is_flow = kind != 'dict_term' and not is_omi and fm is not None and is_flow_desc(orig)
-        cap = OMIKUJI_EM if is_omi and fm is not None else (FLOW_DESC_EM if is_flow else None)
-        text, err = render(orig, new, kind, fm, strip_br, cap)
+        cap = OMIKUJI_EM if is_omi and fm is not None else (flow_cap(orig, fm) if is_flow else None)
+        single = max(SINGLE_LINE_MIN_EM, jp_max_em(orig, fm)) if (fm is not None and kind in ('dict_def', 'desc', 'ui') and not is_omi
+                                    and not is_flow and is_single_line_msg(orig, fm)) else None
+        text, err = render(orig, new, kind, fm, strip_br, cap, single)
+        if single and '<br>' in (text or ''):
+            single_wrapped.append((idx, kind, orig, text))
         if err:
             rejected.append((idx, kind, err)); continue
         if is_omi:
@@ -530,7 +570,10 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
         f.write(f'bỏ qua vì dài hơn chỗ gốc: {len(skipped_long)}  (xem metadata_skipped_long.txt)\n')
         f.write(f'bị loại (lỗi thẻ / lệch nội dung): {len(rejected)}\n')
         f.write(f'omikuji dài quá {OMIKUJI_LINES} dòng ở {OMIKUJI_EM:g} em (chữ tràn khỏi khung): {len(overflow)}  (xem metadata_overflow.txt)\n')
-        f.write(f'mô tả Flowchart dài quá {FLOW_DESC_LINES} dòng ở {FLOW_DESC_EM:g} em (đè lên hàng nút): {len(flow_over)}  (xem metadata_overflow.txt)\n')
+        f.write(f'mô tả 2 dòng dài quá {FLOW_DESC_LINES} dòng ở bề rộng riêng của mục ({FLOW_DESC_MIN_EM:g}-{FLOW_DESC_EM:g} em; Flowchart: đè lên hàng nút, từ điển: không sao): {len(flow_over)}  (xem metadata_overflow.txt)\n')
+        f.write(f'câu một dòng được ngắt theo bề rộng dòng tiếng Nhật (tối thiểu {SINGLE_LINE_MIN_EM:g} em): {len(single_wrapped)}\n')
+        for i_, k_, o_, t_ in single_wrapped:
+            f.write(f'   #{i_} [{k_}] {o_.strip()}  ->  {t_}\n')
         f.write(f'metadata_relocate = {mode}, metadata_ui = {use_ui}\n')
         f.write('kiểm tra file ghi: ' + ('OK' if not errs else f'{len(errs)} LỖI') + '\n\n')
         for e in errs: f.write('KIỂM TRA: ' + e + '\n')
@@ -540,7 +583,7 @@ def patch_v2(meta_path, xlsx, out_path, res_path=None, cfg=None, fm=None, log_di
                 'dòng thừa sẽ đè lên viền khung. Cách xử lý: rút gọn bản dịch trong sheet Dict_unlinked (hoặc Omikuji).\n\n')
         for idx, n_lines, text in overflow:
             f.write(f'{idx}\t{n_lines} dòng\t{text!r}\n')
-        f.write(f'\nMô tả node Flowchart cần hơn {FLOW_DESC_LINES} dòng ở {FLOW_DESC_EM:g} em (khung chỉ chứa {FLOW_DESC_LINES} dòng, dòng thừa đè lên hàng nút).\n'
+        f.write(f'\nMô tả 2 dòng cần hơn {FLOW_DESC_LINES} dòng ở bề rộng riêng của mục ({FLOW_DESC_MIN_EM:g}-{FLOW_DESC_EM:g} em). Node Flowchart chỉ chứa {FLOW_DESC_LINES} dòng (dòng thừa đè lên hàng nút) nên phải rút gọn; mục từ điển có 8 dòng thì được.\n'
                 'Cách xử lý: rút gọn bản dịch trong sheet Metadata_JP (cột D).\n\n')
         for idx, n_lines, text in flow_over:
             f.write(f'{idx}\t{n_lines} dòng\t{text!r}\n')

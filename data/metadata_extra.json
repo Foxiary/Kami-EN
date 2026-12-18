@@ -127,6 +127,17 @@
   {"index": 15073, "jp": "マサトの物語２", "en": "Masato's Story 2", "why": "Flowchart route heading (see note)."},
   {"index": 15074, "jp": "マサトの物語３", "en": "Masato's Story 3", "why": "Flowchart route heading (see note)."},
   {"index": 15075, "jp": "マサトの物語４", "en": "Masato's Story 4", "why": "Flowchart route heading (see note)."},
-  {"index": 15076, "jp": "マサトの物語５", "en": "Masato's Story 5", "why": "Flowchart route heading (see note)."}
+  {"index": 15076, "jp": "マサトの物語５", "en": "Masato's Story 5", "why": "Flowchart route heading (see note)."},
+  {"index": 14242, "jp": "お姫様としもべ", "en": "The Princess and Her Servant", "why": "Flowchart chapter title (Ace chart, seen in game 2026-12-19)."},
+  {"index": 15145, "jp": "七つ風", "en": "Seven Winds", "why": "Sound room song title (seen in game 2026-12-19)."},
+  {"index": 16429, "jp": "曙", "en": "Dawn", "why": "Sound room song title (seen in game 2026-12-19); not in the workbook (one character)."},
+  {"index": 16355, "jp": "戯ける蝶々", "en": "Frolicking Butterflies", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 16598, "jp": "漣", "en": "Ripples", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 15393, "jp": "冥火譚", "en": "Tale of the Netherworld Flames", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 14186, "jp": "いとをかし、いとあはれなり", "en": "How Delightful, How Touching", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 17583, "jp": "黒の境界線", "en": "Black Boundary Line", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 16717, "jp": "神送り", "en": "Sending Off the Gods", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 16718, "jp": "神送り-戒-", "en": "Sending Off the Gods -Precepts-", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."},
+  {"index": 16026, "jp": "完全", "en": "Perfection", "why": "Sound room song title = Flowchart chapter title (official OST track list, Disc 2/3); shared pool literal. Added 2026-12-19."}
  ]
 }

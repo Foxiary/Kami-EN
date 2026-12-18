@@ -386,3 +386,27 @@ BẢN 66 - NHÃN TUYẾN "<tên>の物語<số>" CỦA FLOWCHART (19/12/2026):
   Nếu vẫn còn tiêu đề tiếng Nhật: cần ảnh chụp màn hình để biết đúng chuỗi, rồi thêm vào metadata_extra.json.
   Release v0.1.2-test (19/12/2026): PACK_RELEASE.bat 0.1.2-test -> KamiEN-v0.1.2-test.zip (38 file, 42.750.108 B, sha256 164f670b...) + SHA256SUMS + offset_map.json (giống hệt v0.1.1-test, mã build 48900b534590);
   khác v0.1.1-test đúng 1 file: Data\Managed\Metadata\global-metadata.dat (37 nhãn "〇〇の物語N"). save_convert selftest vẫn khớp (187 kịch bản). Đã cài vào Ryujinx trước khi phát hành (38 file trùng SHA-256 với dist).
+
+BẢN 67 - TỪ ĐIỂN LỐ LỀ, TIÊU ĐỀ CHƯƠNG VÀ TÊN BÀI HÁT CÒN TIẾNG NHẬT (19/12/2026):
+  Người dùng gửi 3 ảnh: (1) từ điển, giải thích "Silverfish" là MỘT dòng dài chạy ra khỏi mép phải; (2) Flowchart của Ace, tiêu đề node 2 "お姫様としもべ" còn tiếng Nhật; (3) màn Sound, bài 01 "曙" và 05 "七つ風" còn tiếng Nhật.
+  (1) reflow() không ngắt dòng khi bản gốc không có <br> ("chỉ gộp khoảng trắng"). Tiếng Nhật 17 chữ thì vừa, tiếng Anh 63 ký tự thì tràn. Game KHÔNG tự xuống dòng. Sửa: câu một dòng (kind dict_def/desc/ui, bản gốc <= 20 em, không có
+      "：" tức không phải thông báo lỗi nội bộ) được ngắt bằng <br> theo bề rộng dòng tiếng Nhật (tối thiểu 15 em): 7 chuỗi (14292, 14308, 15179, 15342 Silverfish, 16448...).
+      Đo lại từ ảnh: chữ trong khung giải thích của TỪ ĐIỂN ~41,7 px/em (khung chữ ~680 px = chỉ ~16-17 em), còn Flowchart ~38,3 px/em. Quy tắc cũ "19 em cho mọi mô tả 2 dòng" làm các mục từ điển lố; nay cap mỗi mục = bề rộng dòng
+      tiếng Nhật dài nhất của mục, kẹp trong [16, 19] em (patch_metadata: FLOW_DESC_MIN_EM, flow_cap). 58 chuỗi chỉ đổi chỗ ngắt dòng. Còn 3 mục từ điển cần 4 dòng (14165, 16018, 16472): chấp nhận được (khung có 8 dòng).
+      5 mô tả node Flowchart phải rút gọn vì ở cap mới cần 4 dòng (đè lên hàng nút): 14164, 14760, 16176, 16504, 16674 (sheet Metadata_JP cột D; 16504/16674 cả Dict_unlinked cột C). Backup workbook: C:\Users\ADMIN\kami_dist_backups\Translation_EN.backup_before_shorten5_*.xlsx.
+  (2) "お姫様としもべ" (14242) -> "The Princess and Her Servant". LẦN RÀ TRƯỚC SÓT nó vì tôi tưởng là dữ liệu game kia; nên đừng coi các tiêu đề trong khối chữ 14117-17700 là "của game khác" chỉ vì giống văn phong Edo.
+  (3) Tên bài hát cũng là literal trong metadata (danh sách bài nằm trong code, không có trong asset): 15145 "七つ風" -> "Seven Winds"; 16429 "曙" -> "Dawn" ("曙" KHÔNG có dòng nào trong workbook: 154 literal tiếng Nhật không nằm
+      trong sheet nào, phần lớn là 1 chữ Hán). Các bài khác trong màn Sound (còn ~27 file bgm) chưa biết tên: cần ảnh chụp phần cuộn xuống.
+  Kiểm: metadata_extra.json 123 mục; META_FIX ghi 123, đọc lại OK, dry-run 0; so với bản đang cài: 66 literal đổi (58 chỉ ngắt dòng, 8 đổi chữ đúng dự kiến), header giữ nguyên, thẻ giữ nguyên.
+  Chỉ global-metadata.dat đổi (resources.assets, level0, bundle ảnh giữ nguyên nên save vẫn đúng). Đã cài vào mod Ryujinx (Ryujinx đã đóng). Chưa kiểm trong game, chưa commit/phát hành (v0.1.2-test chưa có các sửa này).
+
+BẢN 68 - TOÀN BỘ TÊN BÀI NHẠC (SOUND) (19/12/2026):
+  Người dùng: "toàn bộ sound đều chưa dịch". Danh sách bài không nằm trong asset (tìm chuỗi 'DA-I-HA-NA' trong mọi file của XCI chỉ thấy ở global-metadata.dat) và không đọc được từ code (bảng token trong main NSO
+  không có tham chiếu ADRP; dừng ở đó). Nguồn đúng là danh sách chính thức của OST (https://rejetweb.jp/moshikami/product/soundtrack.php, Disc 2 + Disc 3 = 24 bài): game dùng chính các tên đó.
+  Tên bài NHẬP VỚI tiêu đề chương Flowchart (cùng một literal trong pool: dịch một chỗ là đổi cả hai nơi), nên 16 bài đã dịch từ đợt Flowchart. Còn 8 bài vẫn tiếng Nhật vì patch_v2 chỉ ghi câu có dấu kết câu:
+      16355 戯ける蝶々 = Frolicking Butterflies | 16598 漣 = Ripples (KHÔNG có trong workbook) | 15393 冥火譚 = Tale of the Netherworld Flames | 14186 いとをかし、いとあはれなり = How Delightful, How Touching
+      17583 黒の境界線 = Black Boundary Line | 16717 神送り = Sending Off the Gods | 16718 神送り-戒- = Sending Off the Gods -Precepts- | 16026 完全 = Perfection
+  Đủ 24 bài: Dawn, If God is (3 bản), Seven Winds, DA-I-HA-NA, CrazyⅨ, Fragrant Flowers, What Lies Beside Me, Impressions of That Day, Frolicking Butterflies, Ripples, One, Reflected on the Water, Raging Red,
+  Tale of the Netherworld Flames, Fate, How Delightful How Touching, Black Boundary Line, The Place to Return To, Within This Unmoving Cycle, Sending Off the Gods (+ -Precepts-), Perfection. 0 bài còn chữ Nhật.
+  Bài học: danh sách tên bài/tiêu đề chương = tên các bài trong OST; muốn rà tiêu đề còn sót thì lấy danh sách chính thức làm chuẩn thay vì đoán từ pool. metadata_extra.json nay 131 mục.
+  Kiểm: META_FIX ghi 131 literal, đọc lại OK, dry-run 0; so với bản đang cài đúng 8 literal đổi (các bài ở trên). Đã cài vào mod (Ryujinx đã đóng). Chưa kiểm trong game, chưa commit/phát hành.
