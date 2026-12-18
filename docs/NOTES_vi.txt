@@ -375,3 +375,14 @@ BẢN 65 - TAB TỪ ĐIỂN ĐỔI THÀNH SỐ LA MÃ I–IX (18/12/2026):
   Release v0.1.1-test (19/12/2026): PACK_RELEASE.bat 0.1.1-test -> KamiEN-v0.1.1-test.zip (38 file, 42.750.022 B, sha256 8673fc9a...) + SHA256SUMS + offset_map.json (mã build 48900b534590, 187 kịch bản);
   offset 113 kịch bản thường giống hệt v0.1.0-test (save của v0.1.0 vẫn đúng), save_convert selftest khớp. Ổ D: còn ~180 MB nên chuyển thêm 4 dist_backup_* sang C:\Users\ADMIN\kami_dist_backups\;
   zip và SHA256SUMS của v0.1.0-test cũng được sao sang C:\Users\ADMIN\kami_dist_backups\release_v0.1.0-test (PACK_RELEASE ghi đè SHA256SUMS).
+
+BẢN 66 - NHÃN TUYẾN "<tên>の物語<số>" CỦA FLOWCHART (19/12/2026):
+  Yêu cầu: "Dịch nốt tiêu đề Flowchart còn tiếng Nhật" (không kèm ảnh). Rà sheet Metadata_JP: 2.863 dòng có bản dịch nhưng bị ui_candidate chặn (không dấu câu), trong đó 995 chuỗi ngắn có hiragana.
+  Gần như toàn bộ là dữ liệu của game cùng engine (tiêu đề ★/和魂/奇魂/幸魂/荒魂, 縁編/螢編..., 前章一話, 後章六話...), không hiện ở game này. Phần của game này chưa dịch:
+  37 nhãn "あなたの物語１-３, アキラの物語１-３, エースの物語１-５, キョウの物語１-５, シズカの物語１-３, シュリの物語１-５, ネジの物語１-５, ヒカルの物語１-３, マサトの物語１-５"
+  -> "Your Story 1", "Akira's Story 1", "Ace's Story 1"... (tên theo sheet Character_names). Đã kiểm: không có trong resources.assets/level0 (UTF-8 và UTF-16) và không có trong file save Ryujinx => là chữ hiển thị, không phải khoá.
+  Thêm vào data/metadata_extra.json (120 mục); META_FIX --apply ghi 37 chuỗi tại chỗ, đọc lại OK, dry-run 0. So với metadata trước: đúng 37 literal đổi, kích thước/header giữ nguyên.
+  Chỉ global-metadata.dat đổi (sha256 4f8d0821...); resources.assets, level0, bundle ảnh giữ nguyên nên save vẫn đúng. Chưa kiểm trong game; chưa phát hành (v0.1.1-test chưa có 37 nhãn này).
+  Nếu vẫn còn tiêu đề tiếng Nhật: cần ảnh chụp màn hình để biết đúng chuỗi, rồi thêm vào metadata_extra.json.
+  Release v0.1.2-test (19/12/2026): PACK_RELEASE.bat 0.1.2-test -> KamiEN-v0.1.2-test.zip (38 file, 42.750.108 B, sha256 164f670b...) + SHA256SUMS + offset_map.json (giống hệt v0.1.1-test, mã build 48900b534590);
+  khác v0.1.1-test đúng 1 file: Data\Managed\Metadata\global-metadata.dat (37 nhãn "〇〇の物語N"). save_convert selftest vẫn khớp (187 kịch bản). Đã cài vào Ryujinx trước khi phát hành (38 file trùng SHA-256 với dist).

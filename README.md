@@ -15,7 +15,7 @@ Download `KamiEN-v….zip` from [Releases](https://github.com/Foxiary/Kami-EN/re
 - **Choices:** the labels on the choice buttons.
 - **Dictionary:** the terms and their explanations, with the highlighted words linked to them.
 - **Omikuji:** the fortune text, and the artwork (title, syllables, ranks, "No.", digits).
-- **Strings in `global-metadata.dat`:** menu, dialog and message text, about 765 strings (the dictionary and the long descriptions are moved to the end of the file), a few short labels (Load, Save, System data …) and about 75 chapter titles of the Flowchart. Two-line descriptions (Flowchart nodes, short dictionary entries) are wrapped at 19 em and must fit in 3 lines (`logs/metadata_overflow.txt` lists any that do not).
+- **Strings in `global-metadata.dat`:** menu, dialog and message text, about 765 strings (the dictionary and the long descriptions are moved to the end of the file), a few short labels (Load, Save, System data …) about 75 chapter titles and the 37 route headings ("Ace's Story 1" …) of the Flowchart. Two-line descriptions (Flowchart nodes, short dictionary entries) are wrapped at 19 em and must fit in 3 lines (`logs/metadata_overflow.txt` lists any that do not).
 - **Images:** text painted into the UI textures, in 33 image bundles: title, menus, option, backlog, name entry, gallery, memory, status, dictionary, the character-profile labels, the footer buttons, and the Load/Save footer strip in `sharedassets0`.
 
 ## State
